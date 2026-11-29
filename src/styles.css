@@ -809,3 +809,7 @@ body,.app-shell{background:var(--stash-paper);color:var(--stash-onyx-soft)}
  .dark-mode .bottom-nav{background:#17232d!important;border-color:#344c5b!important}
  .dark-mode .bottom-nav button.active{background:#00638E!important;color:#fff!important}
 }
+
+
+/* Free trial tracking */
+.trial-alerts{border:1px solid rgba(217,119,6,.35)!important;background:rgba(217,119,6,.06)!important}.trial-alert-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid var(--border,#ddd)}.trial-alert-row span{color:#d97706;font-weight:700}.trial-alert-row strong{font-size:.9rem}.trial-alerts h3{margin-top:0}
