@@ -1357,3 +1357,12 @@ body:has(.dark-mode){background:#18183a}
 #root .detail-actions .detail-cancel{border-color:#C03A20;color:#C03A20}
 #root .dark-mode .detail-sheet{background:#292850!important;color:#fff!important}
 #root .dark-mode .detail-sheet :is(h2,label,.icon-button){color:#fff!important}
+
+/* ===== Quick add and email reminders ===== */
+#root .quick-add p{margin:0 0 8px;font-size:12px;font-weight:600}
+#root .quick-add>div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#root .quick-add button{min-height:40px;padding:0 14px;border:1px solid #d9d6ee;border-radius:20px;background:#fff;color:#24235C;font-size:12px;font-weight:600}
+#root .quick-add button.chosen{background:#24235C;border-color:#24235C;color:#fff}
+#root .modal{max-height:92svh;overflow-y:auto}
+#root .hub-form .email-toggle{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
+#root .hub-form .email-toggle input{width:20px!important;height:20px!important;flex:none}
