@@ -11,11 +11,8 @@ const dateText = (d:string) => new Date(d+'T12:00:00').toLocaleDateString(undefi
 export default function PersonalExtras({subscriptions,budgets,displayCurrency,leadDays,session,isDemo}:Props) {
   const [rates,setRates] = useState<Record<string,number>>({ZAR:1})
   const [rateDate,setRateDate] = useState('')
-  const [permission,setPermission] = useState(typeof Notification === 'undefined' ? 'unsupported' : Notification.permission)
   const [notice,setNotice] = useState('')
   const [emailEnabled,setEmailEnabled] = useState(false)
-  const [bankResult,setBankResult] = useState('')
-  const [busy,setBusy] = useState(false)
   const [pushEnabled,setPushEnabled] = useState(false)
   const [priceOffers,setPriceOffers] = useState<any[]>([])
   const [priceLoadMessage,setPriceLoadMessage] = useState('Loading verified provider offers…')
@@ -32,56 +29,6 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
         setPriceLoadMessage(data?.length?'Offers supplied to STASH. Check the source and date before switching.':'No verified provider prices have been added yet.')
       })
   },[])
-  const saveEmailPreference = async (enabled:boolean) => {
-    setEmailEnabled(enabled)
-    if(!supabase || !session || isDemo){setNotice('Sign in to save email reminder preferences.');return}
-    const {error}=await supabase.from('stash_notification_preferences').upsert({user_id:session.user.id,email_enabled:enabled,push_enabled:pushEnabled,reminder_days:leadDays,updated_at:new Date().toISOString()},{onConflict:'user_id'})
-    if(error){setEmailEnabled(!enabled);setNotice(error.message)}else setNotice(enabled?'Email reminders enabled.':'Email reminders disabled.')
-  }
-  const enablePush = async () => {
-    if(!supabase || !session || isDemo){setNotice('Sign in to enable push notifications.');return}
-    const publicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined
-    if(!publicKey){setNotice('Push service is not configured yet.');return}
-    if(!('serviceWorker' in navigator) || !('PushManager' in window)){setNotice('This browser does not support web push.');return}
-    try {
-      const permissionResult = await Notification.requestPermission()
-      if(permissionResult!=='granted'){setNotice('Notification permission was not granted.');return}
-      const registration = await navigator.serviceWorker.ready
-      const keyBytes = Uint8Array.from(atob(publicKey.replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0))
-      const subscription = await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes})
-      const json = subscription.toJSON()
-      const {error} = await supabase.from('stash_push_subscriptions').upsert({user_id:session.user.id,endpoint:json.endpoint,p256dh:json.keys?.p256dh,auth_key:json.keys?.auth},{onConflict:'user_id,endpoint'})
-      if(error) throw error
-      await supabase.from('stash_notification_preferences').upsert({user_id:session.user.id,email_enabled:emailEnabled,push_enabled:true,reminder_days:leadDays,updated_at:new Date().toISOString()},{onConflict:'user_id'})
-      setPushEnabled(true);setNotice('This device is registered for push notifications. Server-side delivery still needs its VAPID private key and scheduler.')
-    } catch(error) { setNotice(error instanceof Error?error.message:'Could not enable push notifications.') }
-  }
-  const sendEmailReminders = async () => {
-    if(!supabase || !session || isDemo){setNotice('Sign in to use email reminders.');return}
-    setBusy(true);const {data,error}=await supabase.functions.invoke('send-reminders');setBusy(false)
-    setNotice(error?error.message:(data?.sent?data.sent+' reminder email(s) sent.':'No reminders due, or email provider is not configured.'))
-  }
-  const disablePush = async () => {
-    if(!supabase || !session || isDemo) return
-    try {
-      const registration = await navigator.serviceWorker.ready
-      const subscription = await registration.pushManager.getSubscription()
-      if(subscription) {
-        const endpoint = subscription.endpoint
-        await subscription.unsubscribe()
-        const {error} = await supabase.from('stash_push_subscriptions').delete().eq('user_id',session.user.id).eq('endpoint',endpoint)
-        if(error) throw error
-      }
-      const {error} = await supabase.from('stash_notification_preferences').upsert({user_id:session.user.id,email_enabled:emailEnabled,push_enabled:false,reminder_days:leadDays,updated_at:new Date().toISOString()},{onConflict:'user_id'})
-      if(error) throw error
-      setPushEnabled(false);setNotice('Push notifications disabled on this device.')
-    } catch(error) { setNotice(error instanceof Error?error.message:'Could not disable push notifications.') }
-  }
-  const testBankSandbox = async () => {
-    if(!supabase || !session || isDemo){setBankResult('Sign in to test the bank sandbox.');return}
-    setBusy(true);const {data,error}=await supabase.functions.invoke('banklink-sandbox',{body:{}});setBusy(false)
-    setBankResult(error?error.message:JSON.stringify(data).slice(0,1200))
-  }
   useEffect(() => {
     let active = true
     fetch('https://api.frankfurter.app/latest?from=ZAR&to=USD,GBP,EUR')
@@ -97,12 +44,6 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
   }
   const activeSubs = subscriptions.filter(s => s.status==='active')
   const budgetsList = useMemo(() => Object.entries(budgets),[budgets])
-  const requestNotifications = async () => {
-    if(typeof Notification==='undefined') { setNotice('This browser does not support notifications.'); return }
-    const result = await Notification.requestPermission()
-    setPermission(result)
-    setNotice(result==='granted'?'Browser reminders enabled while STASH is open.':'Notification permission was not granted.')
-  }
   useEffect(() => {
     if(typeof Notification==='undefined' || Notification.permission!=='granted') return
     const check = () => {
