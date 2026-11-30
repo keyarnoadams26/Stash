@@ -1337,3 +1337,23 @@ body:has(.dark-mode){background:#18183a}
 #root .app-shell.dark-mode .mobile-header .brand-plan-lockup .wordmark{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
 #root .app-shell.dark-mode :is(.plan-badge,.chart-unit,.most-spent-pill){background:#E5E2F7!important;color:#24235C!important;-webkit-text-fill-color:#24235C!important}
 #root .app-shell.dark-mode .profile-menu-row .plan-pill{background:#E5E2F7!important;color:#24235C!important}
+
+/* ===== Overdue payments and subscription details ===== */
+#root .subscription-row{cursor:pointer}
+#root .overdue-card{background:#FFF0E9;border:2px solid #D64227;border-radius:22px;padding:14px 16px;color:#24235C}
+#root .overdue-card h2{margin:0 0 6px;font-size:15px;color:#9D2B16}
+#root .overdue-row{display:flex;align-items:center;gap:10px;padding:6px 0}
+#root .overdue-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;border:0;background:transparent;padding:4px 0;text-align:left;color:inherit}
+#root .overdue-info b{font-size:14px}
+#root .overdue-info small{font-size:12px;color:#6d3b32}
+#root .overdue-pay{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#C03A20;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+#root .detail-sheet{max-height:92svh;overflow-y:auto}
+#root .detail-sheet form{display:grid;gap:12px}
+#root .detail-sheet label{display:grid;gap:5px;font-size:12px;font-weight:600}
+#root .detail-sheet :is(input,select){width:100%;min-width:0;box-sizing:border-box;height:46px;padding:0 12px;border:1px solid #d9d6ee;border-radius:14px;background:#fff;color:#24235C;font-size:15px}
+#root .detail-sheet .primary{height:50px}
+#root .detail-actions{display:flex;gap:10px;margin-top:12px}
+#root .detail-actions button{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid #24235C;border-radius:24px;background:#fff;color:#24235C;font-weight:700;font-size:13px}
+#root .detail-actions .detail-cancel{border-color:#C03A20;color:#C03A20}
+#root .dark-mode .detail-sheet{background:#292850!important;color:#fff!important}
+#root .dark-mode .detail-sheet :is(h2,label,.icon-button){color:#fff!important}
