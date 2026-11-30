@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound, Check, CreditCard, CalendarDays, Bell, LogOut, Home, Layers, ChartNoAxesColumnIncreasing, Search, Plus, ChevronRight, Settings, SlidersHorizontal, CircleHelp, X, Sparkles, Crown, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound, Check, CreditCard, CalendarDays, Bell, LogOut, Home, Layers, ChartNoAxesColumnIncreasing, Search, Plus, ChevronRight, Settings, SlidersHorizontal, CircleHelp, X, Sparkles, Crown, ShieldCheck, Wallet } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import PersonalHub from './PersonalHub'
 import { matchMerchant } from './merchantCatalog'
