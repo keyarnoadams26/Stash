@@ -154,13 +154,5 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
         <div className="recommendation-row"><b>Productivity tools</b><span>Compare Microsoft 365, Google and Canva</span><small>Look for free tiers and overlapping features.</small></div>
       </div>
     </section>
-    <section className="hub-card">
-      <h3>Payment and trial notifications</h3>
-      <p>STASH can show browser notifications for upcoming payments and trial end dates while the app is open.</p>
-      <button type="button" className="primary" onClick={() => void requestNotifications()}>{permission==='granted'?'Browser notifications enabled':'Enable browser notifications'}</button>
-      {notice && <p className="hub-message">{notice}</p>}
-      <label className="hub-toggle"><input type="checkbox" checked={pushEnabled} onChange={e=>{if(e.target.checked)void enablePush();else void disablePush()}}/> Enable background push on this device</label><label className="hub-toggle"><input type="checkbox" checked={emailEnabled} onChange={e=>void saveEmailPreference(e.target.checked)}/> Email payment and trial reminders</label><button type="button" onClick={()=>void sendEmailReminders()} disabled={busy}>Send due email reminders</button><p className="hub-footnote">Email delivery requires a Resend API key and verified sender configured securely in Supabase. The button checks reminders when pressed; automatic daily scheduling still needs setup.</p>
-    </section>
-    <section className="hub-card"><h3>Bank connection (sandbox)</h3><p>Test STASH's bank-data integration using synthetic sample accounts only. This does not connect a real bank account.</p><button type="button" onClick={()=>void testBankSandbox()} disabled={busy}>Test bank sandbox</button>{bankResult&&<pre className="hub-code">{bankResult}</pre>}<p className="hub-footnote">Requires a test-only Banklink key configured as a Supabase secret. Real bank connections are not enabled in this build.</p></section>
   </div>
 }
