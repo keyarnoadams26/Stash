@@ -1037,3 +1037,32 @@ button,input,select{font-family:'DM Sans',sans-serif}
 .modal .primary{background:var(--stash-brick)!important;color:white!important}
 @media(min-width:701px){.main-content{max-width:520px!important;margin:24px auto!important;border-radius:30px!important;min-height:calc(100vh - 48px)!important;padding:28px!important}.mobile-header{max-width:520px!important;margin:24px auto 0!important;border-radius:30px 30px 0 0!important}}
 @media(max-width:700px){.main-content{padding:16px 18px 110px!important}.dashboard-kpi{padding:21px!important}.dashboard-kpi strong{font-size:42px!important}.home-next-payment{padding:18px!important}.subscription-list .subscription-row{padding:13px!important}.bottom-nav{height:82px!important}}
+
+
+/* STASH brand polish based on the supplied reference screens */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+:root{--stash-indigo:#24235C;--stash-coral:#FF8968;--stash-brick:#D64227;--stash-mist:#F4F2FC;--stash-slate:#62618A;--stash-surface:#F4F2FC}
+html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!important}
+.wordmark,.welcome-mark,.brand-plan-lockup .wordmark{font-family:'Poppins',sans-serif!important;font-weight:900!important;letter-spacing:-.055em!important;text-transform:lowercase!important}
+.welcome-mark{font-size:44px!important;letter-spacing:-2px!important}
+.welcome-content h1,.page-header h1,.section-heading h2,.section-title,.dashboard-welcome h2,.dashboard-kpi strong,.spending-card strong{font-family:'Poppins',sans-serif!important}
+.welcome-reference{background:var(--stash-indigo)!important}
+.welcome-art:before{background:var(--stash-coral)!important}
+.welcome-payment{box-shadow:0 16px 32px #16153a25!important}
+.welcome-content h1{font-weight:900!important;letter-spacing:-.045em!important}
+.welcome-copy{line-height:1.6!important}
+.dashboard-kpi:first-child{background:var(--stash-indigo)!important;color:white!important}
+.dashboard-kpi:first-child:after{background:var(--stash-coral)!important}
+.home-next-payment{background:var(--stash-coral)!important;color:var(--stash-indigo)!important}
+.home-next-payment *{color:var(--stash-indigo)!important}
+.bottom-nav .nav-add-sub{background:var(--stash-brick)!important}
+.bottom-nav button.active{background:#e5e2f7!important;color:var(--stash-indigo)!important}
+.primary,.auth-submit,.modal .primary{background:var(--stash-brick)!important;color:white!important}
+.category-chip{font-family:'Poppins',sans-serif!important;font-weight:600!important}
+.dark-mode,.dark-mode .main-content{background:#18183a!important;color:white!important}
+.dark-mode .mobile-header,.dark-mode .bottom-nav{background:#24235C!important;color:white!important}
+.dark-mode .subscription-row,.dark-mode .chart-card,.dark-mode .hub-card,.dark-mode .summary-card,.dark-mode .analytics-stat,.dark-mode .home-category-card{background:#292850!important;color:white!important}
+.dark-mode .subscription-info b,.dark-mode .subscription-row strong,.dark-mode .page-header h1,.dark-mode .section-heading h2,.dark-mode .section-title,.dark-mode .dashboard-kpi strong{color:white!important}
+.dark-mode .bottom-nav button{color:#d7d5ee!important}
+.dark-mode .bottom-nav button.active{background:#5B5A7E!important;color:white!important}
+.dark-mode .tip-card{background:#34335f!important;color:white!important}
