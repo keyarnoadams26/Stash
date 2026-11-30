@@ -1183,3 +1183,12 @@ html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!im
 .category-picker-options button.selected{border-color:#24235C;background:#f0effa;color:#24235C}
 @media(max-width:700px){.home-actions-four button{min-height:110px!important;padding:15px!important}.home-quick-actions{margin:18px 0!important}}
 .dark-mode .home-actions-four button{background:#1b1d27!important;border-color:#313442!important;color:#fff!important}.dark-mode .home-actions-four button>span{background:#333252!important;color:#e7e5ff!important}.dark-mode .category-picker-trigger{background:#1b1d27!important;color:#fff!important;border-color:#343644!important}.dark-mode .category-picker-options{background:#20222c!important;border-color:#343644!important}.dark-mode .category-picker-options button{background:#292b37!important;color:#e7e8ef!important;border-color:#3a3d4b!important}.dark-mode .category-picker-options button.selected{background:#35335d!important;border-color:#7773b9!important}
+
+
+/* Wider, more substantial subscription search control */
+.toolbar .search-field,.search-field{width:100%!important;max-width:100%!important;min-width:100%!important;flex:1 1 100%!important;height:68px!important;border:2px solid #dcd9ee!important;border-radius:23px!important;padding:0 21px!important;gap:13px!important;background:#fff!important;box-shadow:0 5px 16px rgba(36,35,92,.055)!important}
+.toolbar .search-field svg,.search-field svg{width:22px!important;height:22px!important;flex-shrink:0!important}
+.toolbar .search-field input,.search-field input{width:100%!important;flex:1 1 auto!important;min-width:0!important;font-size:17px!important;padding:0!important}
+@media(max-width:700px){.toolbar .search-field,.search-field{height:68px!important;margin-bottom:14px!important}}
+.dark-mode .toolbar .search-field,.dark-mode .search-field{background:#292850!important;border-color:#55527d!important;color:#fff!important}
+.dark-mode .search-field input{background:transparent!important;color:white!important}
