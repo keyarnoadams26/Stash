@@ -1149,3 +1149,23 @@ html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!im
 .toolbar .search-field input{width:100%!important;flex:1!important;font-size:16px!important}
 @media(min-width:701px){.toolbar{display:flex!important;flex-wrap:wrap!important}.toolbar .search-field{flex:1 1 100%!important}}
 @media(max-width:700px){.insights-dashboard .chart-card{padding:18px!important}.insights-dashboard .analytics-stat{padding:17px!important}.insights-dashboard .spending-card{min-height:180px!important}.toolbar .search-field{margin-bottom:0!important}}
+
+/* Mobile-first welcome and subscription form refinements */
+@media(max-width:700px){
+ .welcome-reference{min-height:100svh;padding:0 20px 28px;gap:0;justify-content:flex-start}
+ .welcome-art{min-height:34svh;height:34svh;max-height:330px;margin:0 -20px 0;padding:25px 22px;border-radius:0 0 30px 30px}
+ .welcome-art:before{width:120%;height:300px;right:-35%;top:-95px}
+ .welcome-mark{font-size:32px;gap:10px}.welcome-payment{padding:12px 15px;border-radius:18px;width:75%;font-size:14px}.welcome-payment strong{font-size:19px}.welcome-payment small{font-size:12px}.payment-one{top:100px}.payment-two{top:175px;left:17%}.payment-three{display:none}
+ .welcome-content{width:100%;margin:auto;padding:28px 0 0}.welcome-content h1{font-size:clamp(32px,9vw,43px);line-height:1.12;letter-spacing:-1.7px}.welcome-copy{font-size:15px;line-height:1.55;margin:14px 0 24px}.welcome-cta{height:56px}.welcome-signin{margin-top:14px}
+ .modal-backdrop{align-items:flex-end;padding:0!important}
+ .modal{width:100%!important;max-width:none!important;max-height:92svh;overflow:auto;border-radius:28px 28px 0 0!important;padding:20px 18px calc(22px + env(safe-area-inset-bottom))!important;box-shadow:0 -12px 40px rgba(15,23,42,.16)!important}
+ .modal-intro{padding:8px 0 16px}.modal-intro .plus-circle{display:none}
+ .modal .auth-form{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important}
+ .modal .auth-form>*{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+ .modal .date-field{height:auto;min-height:58px;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:8px!important;padding:12px 14px!important}
+ .modal .date-field input,.modal .date-field select{width:100%!important;max-width:none!important;min-height:38px!important}
+ .modal .price-field{height:58px;display:flex!important;flex-direction:row!important;gap:8px!important;padding:8px 10px!important}
+ .modal .price-field input{width:0!important;flex:1!important}.modal .price-field select{flex:0 0 84px!important}
+ .modal .auth-form label[style]{align-items:flex-start!important;padding:8px 0!important}
+}
+@media(min-width:701px){.welcome-reference{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:40px!important;padding:50px!important}.welcome-art{min-height:460px!important;margin:0!important;border-radius:30px!important}.welcome-content{max-width:560px!important}}
