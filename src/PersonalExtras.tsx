@@ -3,12 +3,12 @@ import type { Session } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 
 type Sub = { id:string; name:string; price:number; currency:string; payment_date:string; status:'active'|'cancelled'; category?:string; frequency?:string; trial_end?:string|null }
-type Props = { subscriptions:Sub[]; budgets:Record<string,string>; displayCurrency:string; leadDays:number; session:Session|null; isDemo:boolean }
+type Props = { view:string|null; subscriptions:Sub[]; budgets:Record<string,string>; displayCurrency:string; leadDays:number; session:Session|null; isDemo:boolean }
 
 const monthly = (s:Sub) => Number(s.price) * ({weekly:52/12,monthly:1,quarterly:1/3,yearly:1/12}[s.frequency || 'monthly'] || 1)
 const dateText = (d:string) => new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})
 
-export default function PersonalExtras({subscriptions,budgets,displayCurrency,leadDays,session,isDemo}:Props) {
+export default function PersonalExtras({view,subscriptions,budgets,displayCurrency,leadDays,session,isDemo}:Props) {
   const [rates,setRates] = useState<Record<string,number>>({ZAR:1})
   const [rateDate,setRateDate] = useState('')
   const [permission,setPermission] = useState(typeof Notification === 'undefined' ? 'unsupported' : Notification.permission)
@@ -128,7 +128,7 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
     return () => window.clearInterval(timer)
   },[subscriptions,leadDays])
   return <div className="personal-extras">
-    <section className="hub-card">
+    {view==='budgets'&&<section className="hub-card">
       <h3>Budget tracking</h3>
       <p>Estimated monthly subscription costs compared with your saved category limits.</p>
       {budgetsList.length ? budgetsList.map(([category,limit]) => {
@@ -142,8 +142,8 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
         </div>
       }) : <p className="muted">Add a category budget above to see spending comparisons.</p>}
       <p className="hub-footnote">Conversion rates are reference rates from {rateDate || 'the latest available update'}. If rates cannot load, comparisons in other currencies may be incomplete.</p>
-    </section>
-    <section className="hub-card">
+    </section>}
+    {view==='savings'&&<section className="hub-card">
       <h3>Cheaper alternatives and price comparisons</h3>
       <p>Prices below are shown only when a verified offer has been added to the STASH catalogue. Availability and plan features can vary by country.</p>
       {priceOffers.length ? <div className="recommendation-list">{priceOffers.map(offer=><div className="recommendation-row" key={offer.id}><b>{offer.provider} · {offer.plan}</b><span>{offer.category} · {offer.region||'Region not specified'}</span><strong>{offer.currency} {offer.price} / {offer.billing_period}</strong><small>Last verified: {offer.verified_at?new Date(offer.verified_at).toLocaleDateString():'Not recorded'} · <a href={offer.source_url} target="_blank" rel="noreferrer">Check provider source</a></small></div>)}</div>:<p className="muted">{priceLoadMessage}</p>}
@@ -153,14 +153,14 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
         <div className="recommendation-row"><b>Cloud storage</b><span>Compare iCloud+, Google One and OneDrive</span><small>Check whether an existing device or productivity plan includes storage.</small></div>
         <div className="recommendation-row"><b>Productivity tools</b><span>Compare Microsoft 365, Google and Canva</span><small>Look for free tiers and overlapping features.</small></div>
       </div>
-    </section>
-    <section className="hub-card">
+    </section>}
+    {view==='reminders'&&<section className="hub-card">
       <h3>Payment and trial notifications</h3>
       <p>STASH can show browser notifications for upcoming payments and trial end dates while the app is open.</p>
       <button type="button" className="primary" onClick={() => void requestNotifications()}>{permission==='granted'?'Browser notifications enabled':'Enable browser notifications'}</button>
       {notice && <p className="hub-message">{notice}</p>}
       <label className="hub-toggle"><input type="checkbox" checked={pushEnabled} onChange={e=>{if(e.target.checked)void enablePush();else void disablePush()}}/> Enable background push on this device</label><label className="hub-toggle"><input type="checkbox" checked={emailEnabled} onChange={e=>void saveEmailPreference(e.target.checked)}/> Email payment and trial reminders</label><button type="button" onClick={()=>void sendEmailReminders()} disabled={busy}>Send due email reminders</button><p className="hub-footnote">Email delivery requires a Resend API key and verified sender configured securely in Supabase. The button checks reminders when pressed; automatic daily scheduling still needs setup.</p>
-    </section>
-    <section className="hub-card"><h3>Bank connection (sandbox)</h3><p>Test STASH's bank-data integration using synthetic sample accounts only. This does not connect a real bank account.</p><button type="button" onClick={()=>void testBankSandbox()} disabled={busy}>Test bank sandbox</button>{bankResult&&<pre className="hub-code">{bankResult}</pre>}<p className="hub-footnote">Requires a test-only Banklink key configured as a Supabase secret. Real bank connections are not enabled in this build.</p></section>
+    </section>}
+    {view==='more'&&<section className="hub-card"><h3>Bank connection (sandbox)</h3><p>Test STASH's bank-data integration using synthetic sample accounts only. This does not connect a real bank account.</p><button type="button" onClick={()=>void testBankSandbox()} disabled={busy}>Test bank sandbox</button>{bankResult&&<pre className="hub-code">{bankResult}</pre>}<p className="hub-footnote">Requires a test-only Banklink key configured as a Supabase secret. Real bank connections are not enabled in this build.</p></section>}
   </div>
 }
