@@ -1,0 +1,23 @@
+name: STASH daily reminders
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # 08:00 South African time
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send due reminders
+        env:
+          REMINDER_URL: ${{ secrets.STASH_REMINDER_URL }}
+          CRON_SECRET: ${{ secrets.STASH_CRON_SECRET }}
+        run: |
+          if [ -z "$REMINDER_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "::notice::Reminders are not set up yet. See docs/reminders.md."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 300 -X POST "$REMINDER_URL" -H "x-cron-secret: $CRON_SECRET"

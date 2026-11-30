@@ -5,6 +5,7 @@ import { supabase } from './lib/supabase'
 type Sub = { id:string; name:string; price:number; currency:string; payment_date:string; status:'active'|'cancelled'; category?:string; frequency?:string; trial_end?:string|null }
 type Props = { subscriptions:Sub[]; budgets:Record<string,string>; displayCurrency:string; leadDays:number; session:Session|null; isDemo:boolean }
 
+const SHOW_UNFINISHED: boolean = false
 const monthly = (s:Sub) => Number(s.price) * ({weekly:52/12,monthly:1,quarterly:1/3,yearly:1/12}[s.frequency || 'monthly'] || 1)
 const dateText = (d:string) => new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})
 
@@ -81,7 +82,7 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
       }) : <p className="muted">Add a category budget above to see spending comparisons.</p>}
       <p className="hub-footnote">Conversion rates are reference rates from {rateDate || 'the latest available update'}. If rates cannot load, comparisons in other currencies may be incomplete.</p>
     </section>
-    <section className="hub-card">
+    {SHOW_UNFINISHED && <section className="hub-card">
       <h3>Cheaper alternatives and price comparisons</h3>
       <p>Prices below are shown only when a verified offer has been added to the STASH catalogue. Availability and plan features can vary by country.</p>
       {priceOffers.length ? <div className="recommendation-list">{priceOffers.map(offer=><div className="recommendation-row" key={offer.id}><b>{offer.provider} · {offer.plan}</b><span>{offer.category} · {offer.region||'Region not specified'}</span><strong>{offer.currency} {offer.price} / {offer.billing_period}</strong><small>Last verified: {offer.verified_at?new Date(offer.verified_at).toLocaleDateString():'Not recorded'} · <a href={offer.source_url} target="_blank" rel="noreferrer">Check provider source</a></small></div>)}</div>:<p className="muted">{priceLoadMessage}</p>}
@@ -91,6 +92,6 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
         <div className="recommendation-row"><b>Cloud storage</b><span>Compare iCloud+, Google One and OneDrive</span><small>Check whether an existing device or productivity plan includes storage.</small></div>
         <div className="recommendation-row"><b>Productivity tools</b><span>Compare Microsoft 365, Google and Canva</span><small>Look for free tiers and overlapping features.</small></div>
       </div>
-    </section>
+    </section>}
   </div>
 }
