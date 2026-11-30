@@ -1221,3 +1221,13 @@ html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!im
 .dark-mode .subs-shortcuts button>svg{background:rgba(255,255,255,.12)!important;color:inherit!important}
 .dark-mode .subs-shortcuts button:nth-child(4)>svg{background:#FF8968!important;color:#24235C!important}
 @media(max-width:380px){.subs-shortcuts{gap:10px!important}.subs-shortcuts button{padding:15px!important;min-height:132px!important}.subs-shortcuts button b{font-size:13px!important}}
+
+/* Subs shortcuts now sit near the top, immediately after the search/filter area */
+.subs-shortcuts{margin:16px 0 22px!important}
+/* Trend graph: select a month to reveal its complete value without cramped labels */
+.trend-selected-value{min-height:62px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px;text-align:center;color:var(--stash-indigo);font-size:14px;font-weight:700}
+.trend-selected-value strong{font-size:clamp(20px,5vw,27px);letter-spacing:-.4px}
+.trend-line-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px!important;margin-top:10px!important}
+.trend-line-months button{min-width:0;padding:9px 2px;border:1px solid #e5e2f7;border-radius:12px;background:#f4f2fc;color:#5B5A7E;font-weight:700;font-size:12px;cursor:pointer}
+.trend-line-months button.selected{background:#24235C;color:white;border-color:#24235C}
+.dark-mode .trend-selected-value{color:#fff}.dark-mode .trend-line-months button{background:#292850;color:#e4e1fa;border-color:#45436b}.dark-mode .trend-line-months button.selected{background:#FF8968;color:#24235C;border-color:#FF8968}
