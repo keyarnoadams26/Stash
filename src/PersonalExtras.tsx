@@ -11,14 +11,11 @@ const dateText = (d:string) => new Date(d+'T12:00:00').toLocaleDateString(undefi
 export default function PersonalExtras({subscriptions,budgets,displayCurrency,leadDays,session,isDemo}:Props) {
   const [rates,setRates] = useState<Record<string,number>>({ZAR:1})
   const [rateDate,setRateDate] = useState('')
-  const [notice,setNotice] = useState('')
-  const [emailEnabled,setEmailEnabled] = useState(false)
-  const [pushEnabled,setPushEnabled] = useState(false)
   const [priceOffers,setPriceOffers] = useState<any[]>([])
   const [priceLoadMessage,setPriceLoadMessage] = useState('Loading verified provider offers…')
   useEffect(() => {
     if(!session || !supabase || isDemo) return
-    supabase.from('stash_notification_preferences').select('email_enabled,push_enabled').eq('user_id',session.user.id).maybeSingle().then(({data})=>{if(data){setEmailEnabled(Boolean(data.email_enabled));setPushEnabled(Boolean(data.push_enabled))}})
+    supabase.from('stash_notification_preferences').select('email_enabled,push_enabled').eq('user_id',session.user.id).maybeSingle()
   },[session,isDemo])
   useEffect(() => {
     if(!supabase) return
