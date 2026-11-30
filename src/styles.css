@@ -1065,3 +1065,35 @@ html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!im
 .dark-mode .bottom-nav button{color:#d7d5ee!important}
 .dark-mode .bottom-nav button.active{background:#5B5A7E!important;color:white!important}
 .dark-mode .tip-card{background:#34335f!important;color:white!important}
+
+/* Compact mobile sign-in layout: fit smaller screens without oversized controls */
+@media(max-width:700px){
+ .auth-shell{padding:12px 12px 18px!important;overflow-y:auto!important;align-items:flex-start!important;}
+ .auth-card{max-width:400px!important;padding:clamp(24px,5vh,42px) 20px 24px!important;margin:auto!important;}
+ .auth-brand{margin-bottom:clamp(22px,4vh,34px)!important;}
+ .auth-brand .wordmark{font-size:clamp(46px,13vw,58px)!important;letter-spacing:-4px!important;}
+ .auth-brand p{font-size:14px!important;margin-top:4px!important;}
+ .auth-content h1{font-size:clamp(24px,7vw,28px)!important;letter-spacing:-1px!important;}
+ .auth-subtitle{font-size:14px!important;margin-bottom:18px!important;}
+ .auth-form{gap:10px!important;}
+ .field{height:50px!important;border-radius:15px!important;padding:0 14px!important;gap:11px!important;}
+ .field svg{width:19px!important;height:19px!important;}
+ .field input{font-size:14px!important;}
+ .form-utility{font-size:12px!important;margin:0 2px 4px!important;}
+ .form-utility input{width:16px!important;height:16px!important;}
+ .auth-submit{height:52px!important;font-size:16px!important;border-radius:28px!important;}
+ .or-divider{margin:16px 0 13px!important;font-size:13px!important;}
+ .google-button{height:50px!important;font-size:14px!important;border-radius:26px!important;}
+ .google-g{font-size:21px!important;}
+ .auth-switch{font-size:12px!important;margin-top:22px!important;white-space:normal!important;}
+ .auth-switch .text-button{font-size:12px!important;}
+}
+@media(max-width:700px) and (max-height:700px){
+ .auth-card{padding-top:18px!important;padding-bottom:18px!important;}
+ .auth-brand{margin-bottom:18px!important;}
+ .auth-brand .wordmark{font-size:44px!important;}
+ .auth-brand p{font-size:12px!important;}
+ .auth-subtitle{margin-bottom:14px!important;}
+ .or-divider{margin:12px 0 10px!important;}
+ .auth-switch{margin-top:16px!important;}
+}
