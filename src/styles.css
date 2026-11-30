@@ -1231,3 +1231,6 @@ html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!im
 .trend-line-months button{min-width:0;padding:9px 2px;border:1px solid #e5e2f7;border-radius:12px;background:#f4f2fc;color:#5B5A7E;font-weight:700;font-size:12px;cursor:pointer}
 .trend-line-months button.selected{background:#24235C;color:white;border-color:#24235C}
 .dark-mode .trend-selected-value{color:#fff}.dark-mode .trend-line-months button{background:#292850;color:#e4e1fa;border-color:#45436b}.dark-mode .trend-line-months button.selected{background:#FF8968;color:#24235C;border-color:#FF8968}
+
+/* Management tools moved out of the crowded Subs page into Profile > Manage */
+.manage-page{display:flex;flex-direction:column;gap:14px}.manage-back{display:flex;align-items:center;gap:8px;align-self:flex-start;padding:10px 14px;border-radius:14px;border:1px solid #e5e2f7;background:#f4f2fc;color:#24235C;font-weight:700}.manage-back svg{transform:rotate(180deg)}.dark-mode .manage-back{background:#292850;color:#eee;border-color:#45436b}
