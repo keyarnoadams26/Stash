@@ -1244,3 +1244,96 @@ html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!im
  .toolbar .filter-pills,.toolbar .category-filter{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
  .subs-shortcuts{margin:16px 0 22px!important}
 }
+
+/* ===== UI cleanup: consistency and layout fixes ===== */
+#root,#root *{font-family:'Poppins',sans-serif!important}
+body{background:#F5F4FC}
+body:has(.dark-mode){background:#18183a}
+
+/* Shell: one centred column at every width */
+#root .app-shell{display:block!important;min-height:100svh!important;padding:0!important;margin:0!important;max-width:none!important;background:#F5F4FC!important}
+#root .app-shell.dark-mode{background:#18183a!important}
+#root .app-shell .main-content{max-width:560px!important;margin:0 auto!important;padding:8px 16px calc(112px + env(safe-area-inset-bottom))!important;background:transparent!important;border-radius:0!important}
+#root .app-shell .mobile-header{display:flex!important;justify-content:space-between!important;align-items:center!important;max-width:560px!important;margin:0 auto!important;padding:0 16px!important;border-radius:0!important}
+#root .app-shell.dark-mode .mobile-header{background:#18183a!important}
+#root .app-shell .bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:calc(100% - 24px)!important;max-width:528px!important}
+#root .page-header h1{font-size:24px!important;line-height:1.25!important}
+
+/* Home */
+#root .home-dashboard{display:flex!important;flex-direction:column!important;gap:14px!important}
+#root .home-dashboard>*{margin:0!important}
+#root .home-dashboard .section-heading h2{font-size:18px!important}
+#root .home-category-card .section-heading button{white-space:nowrap}
+
+/* Subscription rows: compact and easy to scan */
+#root .subscription-list{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;flex-direction:column;gap:10px}
+#root .subscription-list .subscription-row{margin:0!important;padding:12px!important;gap:12px!important;border:0!important;border-radius:20px!important}
+#root .app-shell:not(.dark-mode) .subscription-row{background:#fff!important}
+#root .subscription-info{min-width:0;flex:1}
+#root .subscription-info b{font-size:14px!important}
+#root .subscription-info small{font-size:12px!important}
+#root .subscription-row>strong{white-space:nowrap;font-size:14px!important}
+
+/* Subs: slimmer filters and shortcuts so the list is visible sooner */
+#root .toolbar .search-field{height:52px!important;border-radius:18px!important;padding:0 16px!important}
+#root .toolbar .search-field input{font-size:15px!important}
+#root .subs-shortcuts{gap:10px!important;margin:4px 0 16px!important}
+#root .subs-shortcuts button{min-height:64px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:10px!important;border-radius:18px!important}
+#root .subs-shortcuts button>svg{width:20px!important;height:20px!important;padding:8px!important;border-radius:12px!important}
+#root .subs-shortcuts button b{font-size:12px!important}
+#root .subs-shortcuts button small{display:none!important}
+#root .hub-intro{background:#24235C!important}
+
+/* Insights: readable headline figure */
+#root .app-shell .insights-dashboard .spending-card{background:#24235C!important;border:0!important;min-height:0!important;padding:24px!important}
+#root .app-shell .insights-dashboard .spending-card *{color:#fff!important}
+#root .app-shell .insights-dashboard .spending-card span{background:transparent!important;padding:0!important}
+#root .insights-dashboard{display:flex;flex-direction:column;gap:14px}
+#root .insights-dashboard>*{margin:0!important}
+#root .upcoming-chart .bar-column{min-width:0}
+#root .upcoming-chart .bar-column>strong{font-size:9px!important;overflow:visible!important;text-overflow:clip!important}
+#root .upcoming-chart .bar-fill{background:#D64227!important}
+#root .locked-panel .primary{background:#C03A20!important}
+
+/* Sign in: fit narrow phones */
+#root .auth-shell{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+#root .auth-card{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#root .auth-content,#root .auth-form{min-width:0;width:100%;grid-template-columns:minmax(0,1fr)}
+#root .auth-decoration{display:none!important}
+
+/* Welcome: keep all three payment cards above the headline */
+@media(max-width:700px){
+ #root .welcome-art{height:clamp(350px,44svh,430px)!important;flex-basis:clamp(350px,44svh,430px)!important}
+ #root .payment-one{top:96px!important}
+ #root .payment-two{top:178px!important}
+ #root .payment-three{top:260px!important}
+}
+#root .auth-card{max-width:420px!important;margin:auto!important;padding-left:20px!important;padding-right:20px!important}
+@media(max-width:700px){
+ #root .welcome-art .welcome-payment{display:grid!important;height:auto!important;padding:11px 16px!important;row-gap:0!important}
+ #root .payment-one{top:92px!important}
+ #root .payment-two{top:180px!important}
+ #root .payment-three{top:268px!important}
+}
+
+/* ===== Dark mode: readable text and one palette ===== */
+#root .dark-mode .mobile-header .wordmark{color:#fff!important}
+#root .dark-mode :is(.chart-card,.home-category-card,.analytics-stat,.hub-card,.home-next-payment,.most-spent-feature,.savings-empty,.locked-panel,.tip-card,.profile-page,.profile-hero,.profile-menu-group,.category-filter,.currency-summary){background:#292850!important;border-color:#45436b!important;color:#fff!important}
+#root .dark-mode :is(.chart-card,.home-category-card,.analytics-stat,.hub-card,.home-next-payment,.most-spent-feature,.savings-empty,.locked-panel,.profile-page,.category-filter,.toolbar) :is(h2,h3,b,strong,small,span,p,label,em){color:#f4f2fc!important}
+#root .dark-mode .profile-page{background:transparent!important}
+#root .dark-mode .profile-menu-group{background:#292850!important}
+#root .dark-mode :is(.pie-hole){background:#292850!important}
+#root .dark-mode .pie-chart{border:0!important}
+#root .dark-mode :is(.bar-track,.home-category-track,.most-spent-track){background:#3b397b!important}
+#root .dark-mode .home-category-track span{display:block}
+#root .dark-mode :is(.home-category-dot,.most-spent-dot,.pie-swatch){border-color:#9a96d5!important}
+#root .dark-mode :is(.service-icon,.category-badge,.subscription-info span){color:#f4f2fc!important}
+#root .dark-mode .category-filter select{background:#292850!important;color:#fff!important}
+#root .dark-mode .toolbar{background:transparent!important}
+#root .dark-mode .filter-pills button.chosen{background:#D64227!important;border:0!important}
+#root .dark-mode .primary,#root .dark-mode .personal-hub button[type=submit]{background:#C03A20!important}
+#root .dark-mode .section-heading button,#root .dark-mode .section-heading button :is(svg,span){color:#24235C!important}
+#root .dark-mode .most-spent-pill{color:#24235C!important}
+#root .app-shell.dark-mode .mobile-header .brand-plan-lockup .wordmark{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+#root .app-shell.dark-mode :is(.plan-badge,.chart-unit,.most-spent-pill){background:#E5E2F7!important;color:#24235C!important;-webkit-text-fill-color:#24235C!important}
+#root .app-shell.dark-mode .profile-menu-row .plan-pill{background:#E5E2F7!important;color:#24235C!important}
