@@ -1119,3 +1119,33 @@ html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!im
  .dark-mode .bottom-nav button{color:#d7d5ee!important}
  .dark-mode .bottom-nav button.active{background:#5B5A7E!important;color:white!important}
 }
+
+/* Insights refresh: clearer hierarchy, spacious cards and stronger chart presentation */
+.insights-dashboard{gap:18px!important}
+.insights-dashboard .spending-card{min-height:210px!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;position:relative!important;background:linear-gradient(145deg,#24235C 0%,#3b397b 100%)!important;padding:26px!important;box-shadow:0 14px 30px rgba(36,35,92,.12)!important}
+.insights-dashboard .spending-card>div{position:relative;z-index:1}
+.insights-dashboard .spending-card small{font-size:14px!important;opacity:.82!important}
+.insights-dashboard .spending-card strong{font-size:clamp(34px,9vw,46px)!important;line-height:1.15!important;letter-spacing:-1.5px!important;margin:12px 0!important}
+.insights-dashboard .spending-card span{font-size:13px!important;opacity:.8!important}
+.insights-dashboard .analytics-stat-grid{gap:14px!important}
+.insights-dashboard .analytics-stat{border-radius:24px!important;padding:22px!important;min-height:130px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:8px!important;box-shadow:0 8px 22px rgba(36,35,92,.05)!important}
+.insights-dashboard .analytics-stat strong{font-size:clamp(23px,6vw,30px)!important;letter-spacing:-.5px!important}
+.insights-dashboard .chart-card{border-radius:26px!important;padding:22px!important;box-shadow:0 8px 22px rgba(36,35,92,.05)!important}
+.insights-dashboard .chart-heading{align-items:flex-start!important;margin-bottom:16px!important}
+.insights-dashboard .chart-heading h2{font:800 19px Poppins,sans-serif!important;letter-spacing:-.3px!important}
+.insights-dashboard .chart-heading p{font-size:12px!important;line-height:1.5!important;margin-top:5px!important}
+.insights-dashboard .most-spent-card{padding:22px!important}
+.insights-dashboard .most-spent-feature{margin:12px 0 18px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.insights-dashboard .most-spent-bars{display:grid!important;gap:14px!important}
+.insights-dashboard .most-spent-track,.insights-dashboard .bar-track{border-radius:12px!important;overflow:hidden!important}
+.insights-dashboard .pie-layout{gap:24px!important}
+.insights-dashboard .pie-legend{display:grid!important;gap:12px!important}
+.insights-dashboard .pie-legend-row{padding:10px 0!important;border-bottom:1px solid #e9e6f5!important}
+.insights-dashboard .savings-placeholder{background:linear-gradient(135deg,#E5E2F7,#F4F2FC)!important}
+.insights-dashboard .savings-empty{border-radius:20px!important;padding:22px!important;gap:9px!important}
+/* Search controls expand across the content area instead of being capped */
+.toolbar .search-field,.search-field{width:100%!important;max-width:none!important;flex:1 1 100%!important;min-width:0!important;height:60px!important;border-radius:20px!important;padding:0 18px!important}
+.toolbar{width:100%!important;align-items:stretch!important}
+.toolbar .search-field input{width:100%!important;flex:1!important;font-size:16px!important}
+@media(min-width:701px){.toolbar{display:flex!important;flex-wrap:wrap!important}.toolbar .search-field{flex:1 1 100%!important}}
+@media(max-width:700px){.insights-dashboard .chart-card{padding:18px!important}.insights-dashboard .analytics-stat{padding:17px!important}.insights-dashboard .spending-card{min-height:180px!important}.toolbar .search-field{margin-bottom:0!important}}
