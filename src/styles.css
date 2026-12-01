@@ -1423,3 +1423,30 @@ body:has(.dark-mode){background:#18183a}
 .password-requirements .requirement span{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font-size:10px;font-weight:800}
 .password-requirements .requirement.met{color:#269b69}
 .password-requirements .requirement.met span{border-color:#269b69}
+
+
+/* Official Stash logo: compact, correctly proportioned, and consistent across screens */
+.stash-logo-lockup{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:max-content!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;line-height:1!important}
+.stash-logo-mark{display:block!important;width:25px!important;height:29px!important;object-fit:contain!important;flex:0 0 auto!important}
+.stash-logo-word{display:block!important;margin:0!important;padding:0!important;font-family:'Poppins',sans-serif!important;font-size:26px!important;font-weight:900!important;line-height:1!important;letter-spacing:-1.7px!important;text-transform:lowercase!important;color:#24235C!important;-webkit-text-fill-color:#24235C!important;background:none!important}
+.mobile-header .stash-logo-mark{width:22px!important;height:25px!important}
+.mobile-header .stash-logo-word{font-size:23px!important;letter-spacing:-1.4px!important}
+.sidebar-brand .stash-logo-mark{width:26px!important;height:30px!important}
+.sidebar-brand .stash-logo-word{font-size:27px!important}
+.auth-brand .stash-logo-mark{width:31px!important;height:35px!important}
+.auth-brand .stash-logo-word{font-size:32px!important;letter-spacing:-2px!important}
+.hello-mark .stash-logo-mark{width:27px!important;height:31px!important}
+.hello-mark .stash-logo-word,.splash-logo .stash-logo-word{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.splash-logo .stash-logo-mark{width:32px!important;height:36px!important}
+.splash-logo .stash-logo-word{font-size:32px!important}
+#root .app-shell.dark-mode .stash-logo-word{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#root .app-shell .mobile-header .brand-plan-lockup{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+#root .app-shell{width:100%!important;max-width:none!important}
+#root .app-shell .mobile-header{width:100%!important;max-width:900px!important;box-sizing:border-box!important}
+#root .app-shell .main-content{width:100%!important;max-width:900px!important;box-sizing:border-box!important}
+#root .app-shell .bottom-nav{width:calc(100% - 24px)!important;max-width:876px!important}
+@media(max-width:900px){
+  #root .app-shell .mobile-header{max-width:none!important;width:100%!important}
+  #root .app-shell .main-content{max-width:none!important;width:100%!important}
+  #root .app-shell .bottom-nav{max-width:none!important;width:calc(100% - 24px)!important}
+}
