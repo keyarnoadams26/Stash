@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2F1FC"/></radialGradient>
+    <linearGradient id="peach" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF8A65"/><stop offset="1" stop-color="#FFC0AD"/></linearGradient>
+    <linearGradient id="lav" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7E8F8"/><stop offset="1" stop-color="#C8CBEA"/></linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <path d="M0 0H520C490 235 360 420 0 545Z" fill="url(#peach)"/>
+  <path d="M1080 1380C760 1460 570 1640 540 1920H1080Z" fill="url(#lav)"/>
+  <g transform="translate(390 700)">
+    <rect width="300" height="300" rx="82" fill="#24235C"/>
+    <g transform="translate(67 55) scale(1.06)">
+      <path d="M41 0H158V82H41A41 41 0 0 1 41 0Z" fill="#FFFFFF"/>
+      <path d="M0 96H117A41 41 0 0 1 117 179H0Z" fill="#FF8A65"/>
+    </g>
+  </g>
+  <text x="540" y="1110" text-anchor="middle" font-family="Arial,sans-serif" font-size="116" font-weight="800" letter-spacing="-5" fill="#24235C">stash</text>
+  <rect x="425" y="1215" width="230" height="18" rx="9" fill="#ECEBFA"/>
+  <rect x="425" y="1215" width="115" height="18" rx="9" fill="#FF8A65"/>
+</svg>
