@@ -1541,3 +1541,18 @@ body:has(.dark-mode){background:#18183a}
 .plan-features li svg{flex:none;color:#72dec1;margin-top:1px}
 @keyframes planFeaturesIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-height:760px){.plan-features{padding-bottom:11px}.plan-features ul{gap:6px}}
+
+/* Full-card expansion treatment for onboarding plans */
+.paywall-plan-wrap{position:relative;transform:scale(1);transform-origin:center;transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease}
+.paywall-plan-wrap.expanded{transform:scale(1.015);margin:5px 0 8px;border-color:#ff9a78;background:linear-gradient(135deg,rgba(255,154,120,.19),rgba(103,94,190,.18));box-shadow:0 12px 30px rgba(8,7,35,.24),inset 0 0 0 1px rgba(255,154,120,.2)}
+.paywall-plan-wrap.expanded .paywall-plan{min-height:88px;padding:21px 19px 17px;background:transparent}
+.paywall-plan-wrap.expanded .plan-copy b{font-size:17px}
+.paywall-plan-wrap.expanded .plan-copy small{font-size:11px}
+.paywall-plan-wrap.expanded .paywall-plan>strong{font-size:17px}
+.paywall-plan-wrap.expanded .plan-features{margin:0 17px 18px;padding:15px 16px 17px;border-top:1px solid rgba(255,255,255,.14);border-radius:13px;background:rgba(15,14,49,.35)}
+.paywall-plan-wrap.expanded .plan-features p{font-size:12px;margin-bottom:13px}
+.paywall-plan-wrap.expanded .plan-features ul{grid-template-columns:1fr;gap:12px}
+.paywall-plan-wrap.expanded .plan-features li{font-size:12px;gap:10px}
+.paywall-plan-wrap.expanded .plan-expand-icon{transform:rotate(90deg) scale(1.12)}
+.paywall-plan-wrap:not(.expanded) .paywall-plan{transition:padding .22s ease,min-height .22s ease}
+@media(max-height:760px){.paywall-plan-wrap.expanded .paywall-plan{min-height:76px;padding:16px}.paywall-plan-wrap.expanded .plan-features{margin:0 12px 12px;padding:12px}.paywall-plan-wrap.expanded .plan-features ul{gap:8px}}
