@@ -54,7 +54,7 @@ export default function App() {
  const plan: 'free'|'plus'|'premium' = isDemo ? demoPlan : session?.user.app_metadata?.stash_plan === 'premium' ? 'premium' : session?.user.app_metadata?.stash_plan === 'plus' ? 'plus' : 'free'
  const hasPaidFeatures = plan === 'plus' || plan === 'premium'
  const isPremium = plan === 'premium'
- useEffect(()=>{if(!supabase){setLoading(false);return} supabase.auth.getSession().then(({data})=>{setSession(data.session);setLoading(false)});const {data}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>data.subscription.unsubscribe()},[])
+ useEffect(()=>{if(!supabase){setLoading(false);return}let live=true;const splashTimer=window.setTimeout(()=>{if(live)supabase.auth.getSession().then(({data})=>{if(live){setSession(data.session);setLoading(false)}})},850);const {data}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>{live=false;window.clearTimeout(splashTimer);data.subscription.unsubscribe()}},[])
  useEffect(()=>{if(!supabase||!session){setTwoStep(null);return}let live=true;void supabase.auth.mfa.getAuthenticatorAssuranceLevel().then(({data,error})=>{if(live)setTwoStep(!error&&data?.nextLevel==='aal2'&&data.currentLevel!=='aal2')});return()=>{live=false}},[session])
  const twoStepCleared=Boolean(session&&twoStep===false)
  useEffect(()=>{if(twoStepCleared) void loadItems()},[twoStepCleared,tab])
