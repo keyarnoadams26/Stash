@@ -85,6 +85,19 @@ jobs:
           XML
           done
 
+      - name: Apply coral launch screen
+        run: |
+          res=android/app/src/main/res
+          find "$res" -name splash.png -delete
+          mkdir -p "$res/drawable"
+          cat > "$res/drawable/splash.xml" <<'XML'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+            <solid android:color="#FF8A65"/>
+          </shape>
+          XML
+          sed -i 's|<item name="android:background">@drawable/splash</item>|&<item name="windowSplashScreenBackground">#FF8A65</item>|' "$res/values/styles.xml"
+          grep -q windowSplashScreenBackground "$res/values/styles.xml"
+
       - name: Sync Capacitor
         run: npx cap sync android
 

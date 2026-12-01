@@ -1098,11 +1098,23 @@ html,body,#root,button,input,select,textarea{font-family:'Poppins',sans-serif!im
  .auth-switch{margin-top:16px!important;}
 }
 
-/* Logo-only splash screen */
-.stash-splash{min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;background:var(--stash-mist,#F5F4FC);color:var(--stash-indigo,#24235C)}
-.splash-logo{display:flex;align-items:center;gap:14px;font-family:'Poppins',sans-serif;font-size:clamp(52px,14vw,76px);font-weight:900;letter-spacing:-.065em;color:var(--stash-indigo,#24235C);animation:stashSplashIn .45s ease-out both}
-.splash-logo .stash-symbol{width:42px;gap:7px}.splash-logo .stash-symbol i{width:38px;height:20px;border-radius:13px 0 0 13px}.splash-logo .stash-symbol i:nth-child(2){border-radius:0 13px 13px 0}
+/* Coral splash screen */
+.stash-splash{position:relative;overflow:hidden;width:100%;height:100vh;height:100svh;background:#FF8A65;color:#24235C;font-family:'Poppins',sans-serif}
+.splash-circle{position:absolute;left:50%;bottom:-236px;width:560px;height:560px;border-radius:50%;background:#24235C;transform:translateX(-50%)}
+.splash-logo{position:absolute;top:22%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:20px;animation:stashSplashIn .45s ease-out both}
+.splash-logo svg{width:148px;height:148px}
+.splash-logo span{font-size:68px;font-weight:700;letter-spacing:-4px;line-height:1}
+.stash-splash p{position:absolute;left:48px;right:48px;bottom:calc(88px + env(safe-area-inset-bottom));margin:0;text-align:center;color:#fff;font-size:22px;line-height:1.35;font-weight:600}
+@media(max-height:700px){
+ .splash-circle{bottom:-320px}
+ .splash-logo{top:11%;gap:14px}
+ .splash-logo svg{width:104px;height:104px}
+ .splash-logo span{font-size:50px}
+ .stash-splash p{bottom:40px;font-size:18px}
+}
+@media(max-height:500px){.splash-circle,.stash-splash p{display:none}}
 @keyframes stashSplashIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.splash-logo{animation:none}}
 
 /* Contrast correction for most-spent category labels and floating STASH nav */
 .most-spent-label{color:#24235C!important;font-weight:700!important}
