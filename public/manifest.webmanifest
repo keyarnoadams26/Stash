@@ -1,0 +1,17 @@
+{
+  "name": "Stash",
+  "short_name": "Stash",
+  "description": "Subscriptions and recurring payments",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f4fc",
+  "theme_color": "#24235c",
+  "icons": [
+    {
+      "src": "/stash-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
