@@ -3,8 +3,8 @@ self.addEventListener('push', event => {
   try { data = event.data ? event.data.json() : {} } catch { data = { title: 'STASH reminder', body: event.data?.text() || 'You have an upcoming subscription payment.' } }
   event.waitUntil(self.registration.showNotification(data.title || 'STASH reminder', {
     body: data.body || 'Open STASH to review your subscriptions.',
-    icon: '/favicon.ico',
-    badge: '/favicon.ico',
+    icon: '/stash-icon.svg',
+    badge: '/stash-icon.svg',
     data: { url: data.url || '/' }
   }))
 })
