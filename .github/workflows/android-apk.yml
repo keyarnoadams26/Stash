@@ -73,6 +73,21 @@ jobs:
           XML
           done
           rsvg-convert -w 1080 -h 1920 public/stash-splash.svg -o android/app/src/main/res/drawable-nodpi/splash.png
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          p = Path("android/app/src/main/res/values/styles.xml")
+          if p.exists():
+              tree = ET.parse(p)
+              root = tree.getroot()
+              style = root.find("./style[@name='AppTheme.NoActionBarLaunch']")
+              if style is not None:
+                  item = style.find("./item[@name='android:windowBackground']")
+                  if item is None:
+                      item = ET.SubElement(style, "item", {"name": "android:windowBackground"})
+                  item.text = "@drawable/splash"
+                  tree.write(p, encoding="utf-8", xml_declaration=True)
+          PY
       - name: Sync Capacitor
         run: npx cap sync android
 
