@@ -1406,3 +1406,13 @@ body:has(.dark-mode){background:#18183a}
 #root .auth-form input.two-step-code{min-height:52px;border:1px solid #dcdaf0;border-radius:14px;background:#fff;color:#24235C}
 #root .two-step-link{border:0;background:none;padding:8px 0;color:#C03A20;font:inherit;font-weight:700;cursor:pointer}
 #root .auth-content>.two-step-link{display:block;margin:12px auto 0}
+
+
+/* Profile picture controls */
+.profile-avatar-button{position:relative;border:0;padding:0;cursor:pointer;overflow:hidden;display:grid;place-items:center}
+.profile-avatar-button img,.sidebar-user .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.avatar-edit-mark{position:absolute;right:0;bottom:0;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#24235c;color:#fff;border:2px solid var(--surface,#fff)}
+.profile-photo-action,.profile-photo-remove{display:inline-flex;align-items:center;justify-content:center;margin-top:7px;margin-right:8px;border:0;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;background:rgba(36,35,92,.09);color:var(--text,#24235c)}
+.profile-photo-remove{background:rgba(214,66,39,.09);color:#c33d25}
+.profile-photo-action:disabled,.profile-photo-remove:disabled{opacity:.55;cursor:wait}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
