@@ -1366,3 +1366,34 @@ body:has(.dark-mode){background:#18183a}
 #root .modal{max-height:92svh;overflow-y:auto}
 #root .hub-form .email-toggle{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
 #root .hub-form .email-toggle input{width:20px!important;height:20px!important;flex:none}
+
+/* ===== Welcome screen ===== */
+#root .hello{min-height:100svh;display:flex;justify-content:center;overflow:hidden;background:#24235C;color:#fff}
+#root .hello-screen{width:100%;max-width:430px;min-height:100svh;display:flex;flex-direction:column}
+#root .hello-art{position:relative;height:425px;flex:none}
+#root .hello-circle{position:absolute;width:440px;height:440px;border-radius:50%;background:#FF8A65;top:-90px;left:80px}
+#root .hello-mark{position:absolute;top:38px;left:28px;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:700;letter-spacing:-1px;line-height:1}
+#root .hello-card{position:absolute;width:270px;max-width:74%;height:76px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:22px;background:#fff;color:#24235C;box-shadow:0 20px 40px rgba(0,0,0,.22)}
+#root .hello-card div{display:flex;flex-direction:column;min-width:0}
+#root .hello-card b{font-size:16px;font-weight:600}
+#root .hello-card small{font-size:14px}
+#root .hello-card strong{font-size:21px;font-weight:700}
+#root .hello-card.one{top:130px;left:7.7%;transform:rotate(-7deg)}
+#root .hello-card.two{top:235px;left:23%;transform:rotate(5deg);background:#F5F4FC}
+#root .hello-card.three{top:345px;left:11.3%;transform:rotate(-3deg)}
+#root .hello-content{margin-top:auto;padding:0 28px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;position:relative}
+#root .hello-content h1{margin:0;font-size:clamp(38px,12.5vw,52px);line-height:1.08;font-weight:700;letter-spacing:-1.5px;color:#fff}
+#root .hello-content h1 span{color:#FF8A65}
+#root .hello-content p{margin:0;font-size:17.5px;line-height:1.55}
+#root .hello-start{height:58px;border:0;border-radius:29px;background:#FF8A65;color:#24235C;font-size:20px;font-weight:600}
+#root .hello-signin{min-height:44px;border:0;background:transparent;color:#fff;font-size:16px;font-weight:500}
+/* Shorter phones: shrink the artwork so the buttons stay on screen */
+@media(max-height:835px){#root .hello-art{zoom:.85}}
+@media(max-height:775px){#root .hello-art{zoom:.68}}
+@media(max-height:700px){
+ #root .hello-art{zoom:.62}
+ #root .hello-content{gap:10px;padding-bottom:16px}
+ #root .hello-content h1{font-size:34px}
+ #root .hello-content p{font-size:14px}
+ #root .hello-start{height:50px}
+}
