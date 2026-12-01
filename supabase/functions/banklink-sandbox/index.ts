@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4'
 
 const cors = {
   'Access-Control-Allow-Origin': Deno.env.get('APP_ORIGIN') || '*',
@@ -21,11 +21,15 @@ Deno.serve(async (req) => {
   const client = createClient(url, anon, { global: { headers: { Authorization: auth } } })
   const { data: { user }, error } = await client.auth.getUser()
   if (error || !user) return new Response('Unauthorized', { status: 401, headers: cors })
+  if (needsSecondStep(auth, user)) return new Response('Two-step login required', { status: 403, headers: cors })
 
   // Sandbox-only: no live bank credentials or real account data can be requested here.
   const headers = { Authorization: 'Bearer '+key, Accept: 'application/json' }
   const accountsResponse = await fetch('https://api.banklink.co.za/v1/accounts', { headers })
-  if (!accountsResponse.ok) return new Response(await accountsResponse.text(), { status: accountsResponse.status, headers: cors })
+  if (!accountsResponse.ok) {
+    console.error('Bank sandbox request failed', accountsResponse.status, await accountsResponse.text())
+    return new Response(JSON.stringify({ error: 'Bank sandbox request failed.' }), { status: 502, headers: { ...cors, 'Content-Type': 'application/json' } })
+  }
   const accountPayload = await accountsResponse.json()
   const accounts = rows(accountPayload)
   const allTransactions:any[] = []
@@ -61,3 +65,13 @@ Deno.serve(async (req) => {
     headers: { ...cors, 'Content-Type':'application/json', 'Cache-Control':'no-store' },
   })
 })
+
+// True when the account has two-step login on but this session only used the password.
+// Call only after auth.getUser() has accepted the token.
+function needsSecondStep(auth: string, user: any) {
+  if (!user.factors?.some((f: any) => f.status === 'verified')) return false
+  try {
+    const part = auth.split(' ')[1].split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+    return JSON.parse(atob(part + '='.repeat((4 - part.length % 4) % 4))).aal !== 'aal2'
+  } catch { return true }
+}

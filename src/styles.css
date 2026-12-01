@@ -1397,3 +1397,12 @@ body:has(.dark-mode){background:#18183a}
  #root .hello-content p{font-size:14px}
  #root .hello-start{height:50px}
 }
+
+/* Two-step login */
+#root .two-step form{display:grid;gap:11px;justify-items:start}
+#root .two-step-qr{width:184px;height:184px;padding:8px;border-radius:12px;background:#fff}
+#root .two-step code{font-size:13px;overflow-wrap:anywhere;user-select:all}
+#root input.two-step-code{width:100%;max-width:100%;box-sizing:border-box;font-size:20px;letter-spacing:.2em;text-align:center}
+#root .auth-form input.two-step-code{min-height:52px;border:1px solid #dcdaf0;border-radius:14px;background:#fff;color:#24235C}
+#root .two-step-link{border:0;background:none;padding:8px 0;color:#C03A20;font:inherit;font-weight:700;cursor:pointer}
+#root .auth-content>.two-step-link{display:block;margin:12px auto 0}

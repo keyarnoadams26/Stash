@@ -3,7 +3,7 @@
 Reminders stay off until all of these are done.
 
 1. **Database**: in the Supabase SQL Editor, run any of these that you have not run yet:
-   `supabase/migrations/20261125_integrations_foundation.sql`, `supabase/migrations/20261125_personal_features.sql`
+   `supabase/migrations/20261125000001_integrations_foundation.sql`, `supabase/migrations/20261125000002_personal_features.sql`
    and `supabase/free-trial-migration.sql`.
 2. **Email provider**: create a [Resend](https://resend.com) account, verify a sending domain and create an API key.
 3. **Secret**: make up a long random password. This is your cron secret.
