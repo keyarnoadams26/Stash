@@ -1419,7 +1419,7 @@ body:has(.dark-mode){background:#18183a}
 
 .password-requirements{display:grid;gap:7px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--border,rgba(120,120,140,.2));border-radius:12px;background:var(--surface,rgba(120,120,140,.06));font-size:12px}
 .password-requirements>p{margin:0 0 2px;font-weight:700;color:var(--text)}
-.password-requirements .requirement{display:flex;align-items:center;gap:8px;color:var(--muted,#858595)}
+.password-requirements .requirement{display:flex;align-items:center;gap:8px;color:#d64242}
 .password-requirements .requirement span{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font-size:10px;font-weight:800}
 .password-requirements .requirement.met{color:#269b69}
 .password-requirements .requirement.met span{border-color:#269b69}
