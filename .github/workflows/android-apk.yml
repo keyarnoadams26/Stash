@@ -34,15 +34,56 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build Android project
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Apply official Stash launcher icon
         run: |
-          npx cap add android
-          npx cap sync android
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          cat > /tmp/stash-icon.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="112" fill="#24235c"/>
+            <path d="M145 159 L142 170 L143 202 L153 219 L163 230 L180 239 L371 241 L371 124 L191 124 L162 137 Z" fill="#ffffff"/>
+            <path d="M142 266 L142 384 L324 384 L346 374 L355 367 L368 347 L371 320 L366 299 L348 277 L335 270 L320 266 Z" fill="#ff8a65"/>
+          </svg>
+          SVG
+          cat > /tmp/stash-foreground.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M145 159 L142 170 L143 202 L153 219 L163 230 L180 239 L371 241 L371 124 L191 124 L162 137 Z" fill="#ffffff"/>
+            <path d="M142 266 L142 384 L324 384 L346 374 L355 367 L368 347 L371 320 L366 299 L348 277 L335 270 L320 266 Z" fill="#ff8a65"/>
+          </svg>
+          SVG
+          for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            density="${spec%%:*}"
+            size="${spec##*:}"
+            dir="android/app/src/main/res/mipmap-$density"
+            mkdir -p "$dir"
+            rsvg-convert -w "$size" -h "$size" /tmp/stash-icon.svg -o "$dir/ic_launcher.png"
+            cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+            rsvg-convert -w "$((size * 2))" -h "$((size * 2))" /tmp/stash-foreground.svg -o "$dir/ic_launcher_foreground.png"
+          done
+          cat > android/app/src/main/res/values/stash_icon_background.xml <<'XML'
+          <resources>
+            <color name="stash_icon_background">#24235c</color>
+          </resources>
+          XML
+          for name in ic_launcher ic_launcher_round; do
+            cat > "android/app/src/main/res/mipmap-anydpi-v26/$name.xml" <<XML
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/stash_icon_background"/>
+            <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          XML
+          done
+
+      - name: Sync Capacitor
+        run: npx cap sync android
 
       - name: Build installable debug APK
         working-directory: android
