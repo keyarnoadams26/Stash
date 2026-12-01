@@ -49,19 +49,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
           mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
-          cat > /tmp/stash-icon.svg <<'SVG'
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <rect width="512" height="512" rx="112" fill="#24235c"/>
-            <path d="M145 159 L142 170 L143 202 L153 219 L163 230 L180 239 L371 241 L371 124 L191 124 L162 137 Z" fill="#ffffff"/>
-            <path d="M142 266 L142 384 L324 384 L346 374 L355 367 L368 347 L371 320 L366 299 L348 277 L335 270 L320 266 Z" fill="#ff8a65"/>
-          </svg>
-          SVG
-          cat > /tmp/stash-foreground.svg <<'SVG'
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <path d="M145 159 L142 170 L143 202 L153 219 L163 230 L180 239 L371 241 L371 124 L191 124 L162 137 Z" fill="#ffffff"/>
-            <path d="M142 266 L142 384 L324 384 L346 374 L355 367 L368 347 L371 320 L366 299 L348 277 L335 270 L320 266 Z" fill="#ff8a65"/>
-          </svg>
-          SVG
+          cp public/stash-icon.svg /tmp/stash-icon.svg
+          cp public/stash-icon-foreground.svg /tmp/stash-foreground.svg
           for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             density="${spec%%:*}"
             size="${spec##*:}"
@@ -84,7 +73,6 @@ jobs:
           </adaptive-icon>
           XML
           done
-
       - name: Sync Capacitor
         run: npx cap sync android
 
