@@ -17,12 +17,13 @@ Personal subscription and recurring-payment manager.
 ## Supabase setup
 1. Create a Supabase project and enable Email authentication.
 2. In Authentication → URL Configuration, add your local development URL (usually `http://localhost:5173`) to allowed redirect URLs.
-3. Run `supabase/schema.sql` in the Supabase SQL Editor.
+3. Run the files in `supabase/migrations/` in name order in the Supabase SQL Editor.
 4. Configure email verification and password recovery templates before launch.
 
 ## Security
 - Only the anon/publishable key belongs in the browser. Never expose the service-role key.
-- Account deletion must be implemented through a trusted server-side function; it is not enabled in this starter.
+- Account deletion runs through the `delete-account` server function, which must be deployed.
+- See `docs/security.md` for the security checklist.
 - Set production redirect URLs before public launch.
 
 ## Phase 2
