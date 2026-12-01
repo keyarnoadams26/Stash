@@ -1,5 +1,5 @@
 const pad = (n: number) => String(n).padStart(2, '0')
-const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+export const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 
 /** Today's date in the user's own time zone, as YYYY-MM-DD. */
 export const localToday = () => iso(new Date())

@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
+import { localToday } from './lib/dates'
 
-type Sub = { id:string; name:string; price:number; currency:string; payment_date:string; status:'active'|'cancelled'; category?:string; frequency?:string; trial_end?:string|null }
+type Sub = { id:string; name:string; price:number; currency:string; payment_date:string; status:'active'|'cancelled'; category?:string; frequency?:string; trial_end?:string|null; trial_end_date?:string|null; is_trial?:boolean }
+const trialEndOf = (s:Sub) => s.trial_end || (s.is_trial ? s.trial_end_date : null) || null
 type Props = { subscriptions:Sub[]; budgets:Record<string,string>; displayCurrency:string; leadDays:number; session:Session|null; isDemo:boolean }
 
 const SHOW_UNFINISHED: boolean = false
@@ -45,13 +47,14 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
   useEffect(() => {
     if(typeof Notification==='undefined' || Notification.permission!=='granted') return
     const check = () => {
-      const today = new Date().toISOString().slice(0,10)
+      const today = localToday()
       const items = activeSubs.flatMap(s => {
         const due = Math.ceil((new Date(s.payment_date+'T12:00:00').getTime()-new Date(today+'T12:00:00').getTime())/86400000)
-        const trial = s.trial_end ? Math.ceil((new Date(s.trial_end+'T12:00:00').getTime()-new Date(today+'T12:00:00').getTime())/86400000) : null
+        const trialEnd = trialEndOf(s)
+        const trial = trialEnd ? Math.ceil((new Date(trialEnd+'T12:00:00').getTime()-new Date(today+'T12:00:00').getTime())/86400000) : null
         const output:{key:string;title:string;body:string}[] = []
         if(due>=0 && due<=leadDays) output.push({key:'pay-'+s.id+'-'+s.payment_date,title:'Upcoming STASH payment',body:s.name+' is due '+dateText(s.payment_date)})
-        if(trial!==null && trial>=0 && trial<=leadDays) output.push({key:'trial-'+s.id+'-'+s.trial_end,title:'STASH free trial ending',body:s.name+' trial ends '+dateText(s.trial_end!)})
+        if(trial!==null && trial>=0 && trial<=leadDays) output.push({key:'trial-'+s.id+'-'+trialEnd,title:'STASH free trial ending',body:s.name+' trial ends '+dateText(trialEnd!)})
         return output
       })
       items.forEach(item => {
@@ -71,7 +74,7 @@ export default function PersonalExtras({subscriptions,budgets,displayCurrency,le
       <h3>Budget tracking</h3>
       <p>Estimated monthly subscription costs compared with your saved category limits.</p>
       {budgetsList.length ? budgetsList.map(([category,limit]) => {
-        const spend=activeSubs.filter(s=>(s.category||'Other')===category).reduce((sum,s)=>sum+(convert(monthly(s),s.currency,displayCurrency) ?? 0),0)
+        const spend=activeSubs.filter(s=>category==='All'||(s.category||'Other')===category).reduce((sum,s)=>sum+(convert(monthly(s),s.currency,displayCurrency) ?? 0),0)
         const cap=Number(limit)
         const percent=cap>0?Math.min(100,spend/cap*100):0
         return <div className="budget-progress" key={category}>
