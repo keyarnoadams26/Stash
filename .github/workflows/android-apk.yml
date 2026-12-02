@@ -88,6 +88,24 @@ jobs:
                   item.text = "@drawable/splash"
                   tree.write(p, encoding="utf-8", xml_declaration=True)
           PY
+      - name: Register the sign-in return link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          text = p.read_text()
+          link = '''
+              <intent-filter>
+                  <action android:name="android.intent.action.VIEW" />
+                  <category android:name="android.intent.category.DEFAULT" />
+                  <category android:name="android.intent.category.BROWSABLE" />
+                  <data android:scheme="com.stash.app" android:host="auth-callback" />
+              </intent-filter>
+          '''
+          if 'auth-callback' not in text:
+              text = text.replace('</activity>', link + '</activity>', 1)
+              p.write_text(text)
+          PY
       - name: Sync Capacitor
         run: npx cap sync android
 

@@ -63,8 +63,9 @@ function json(body: unknown, status = 200) {
 async function remind(db: any, admin: any, userId: string, email: string, reminderDays: number, resendKey: string, from: string) {
   const { data: subscriptions, error } = await db.from('subscriptions').select('id,name,price,currency,payment_date,trial_end,trial_end_date,is_trial,status').eq('user_id', userId).eq('status','active')
   if (error) throw new Error(error.message)
-  const today = new Date()
-  const dateOnly = today.toISOString().slice(0,10)
+  // The date in the users' time zone (default South Africa), so reminders do not shift by a day.
+  const timeZone = Deno.env.get('STASH_TIMEZONE') || 'Africa/Johannesburg'
+  const dateOnly = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
   const due = (subscriptions || []).flatMap((s: any) => {
     const events: any[] = []
     const days = Math.ceil((new Date(s.payment_date+'T12:00:00Z').getTime()-new Date(dateOnly+'T12:00:00Z').getTime())/86400000)
