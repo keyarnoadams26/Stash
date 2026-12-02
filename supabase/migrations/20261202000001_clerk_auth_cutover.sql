@@ -95,7 +95,7 @@ begin
   foreach t in array array['payment_history','stash_verified_savings'] loop
     if to_regclass('public.'||t) is not null then
       execute format(
-        'create policy "Linked subscription must be own (insert)" on public.%I as restrictive for insert to authenticated with check (subscription_id is null or exists (select 1 from public.subscriptions s where s.id = subscription_id and s.user_id = (select auth.jwt()->>''sub'')))',
+        'create policy "Linked subscription must be own (insert)" on public.%I as restrictive for insert to authenticated with check (%1$I.subscription_id is null or exists (select 1 from public.subscriptions s where s.id = %1$I.subscription_id and s.user_id = (select auth.jwt()->>''sub'')))',
         t
       );
       execute format(
@@ -107,7 +107,7 @@ begin
 end $$;
 
 -- Activity log is private and cannot be written directly by the client.
-if_not_used: begin
+do $ begin
   if to_regclass('public.stash_activity_log') is not null then
     alter table public.stash_activity_log enable row level security;
     revoke all on public.stash_activity_log from anon, authenticated;
@@ -115,7 +115,7 @@ if_not_used: begin
     create policy "Clerk users view own activity" on public.stash_activity_log
       for select to authenticated using (user_id = (select auth.jwt()->>'sub'));
   end if;
-end if_not_used;
+end $;
 
 create or replace function public.stash_log_activity()
 returns trigger language plpgsql security definer set search_path = ''
