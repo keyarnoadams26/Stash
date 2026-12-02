@@ -11,6 +11,10 @@ do $$
 declare t text; c record;
 begin
   if to_regclass('public.profiles') is not null then
+    -- Policies depending on profiles.id must be removed before changing its type.
+    for c in select policyname from pg_policies where schemaname='public' and tablename='profiles' loop
+      execute format('drop policy if exists %I on public.profiles', c.policyname);
+    end loop;
     alter table public.profiles drop constraint if exists profiles_id_fkey;
     alter table public.profiles alter column id type text using id::text;
   end if;
