@@ -68,7 +68,7 @@ export default function App() {
  const hasPaidFeatures = plan === 'plus' || plan === 'premium'
  const isPremium = plan === 'premium'
  useEffect(()=>{setClerkTokenGetter(async()=>await getToken());if(!isLoaded){setLoading(true);return}const timer=window.setTimeout(()=>setLoading(false),350);return()=>window.clearTimeout(timer)},[isLoaded,getToken])
- useEffect(()=>{if(session)void loadItems();else setItems([])},[session?.user.id])
+ useEffect(()=>{if(!session){setItems([]);return}let live=true;void(async()=>{if(supabase){const {error:migrationError}=await supabase.functions.invoke('migrate-legacy-user',{method:'POST'});if(migrationError){if(live)setError(friendlyError(migrationError,'Could not safely check for existing Stash records. Please try again.'));return}}if(live)await loadItems()})();return()=>{live=false}},[session?.user.id])
  useEffect(()=>{try{localStorage.setItem('stash-reminder-preferences',JSON.stringify(reminders))}catch{}},[reminders])
  useEffect(()=>{if(!reminders[0]||typeof Notification==='undefined'||Notification.permission!=='granted')return;const day=today();const dueAlerts=active.filter(x=>x.payment_date===day).map(x=>({id:x.id,title:'Payment due: '+x.name,body:money(x.price,x.currency)+' due today'}));const trialAlerts=trials.filter(x=>{const d=Math.ceil((new Date((x.trial_end_date||'')+'T12:00:00').getTime()-new Date(day+'T12:00:00').getTime())/86400000);return [1,3,7].includes(d)}).map(x=>({id:x.id,title:'Trial ending: '+x.name,body:'Trial ends '+dateLabel(x.trial_end_date||day)}));[...dueAlerts,...trialAlerts].forEach(a=>{const key='stash-notified-'+a.id+'-'+day;if(localStorage.getItem(key))return;try{new Notification(a.title,{body:a.body});localStorage.setItem(key,'true')}catch{}})},[items,reminders])
 
