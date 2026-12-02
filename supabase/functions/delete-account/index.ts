@@ -76,6 +76,12 @@ Deno.serve(async (req) => {
     }
   }
 
+  const { error: profileError } = await admin.from('profiles').delete().eq('id', userId)
+  if (profileError) {
+    console.error('Account profile cleanup failed', userId, profileError)
+    return reply({ error: 'Account data could not be fully removed. Please try again.' }, 500)
+  }
+
   // Delete the Clerk identity last so a transient database/storage error never
   // leaves an active identity with inaccessible orphaned account data.
   const clerkResponse = await fetch('https://api.clerk.com/v1/users/' + encodeURIComponent(userId), {
