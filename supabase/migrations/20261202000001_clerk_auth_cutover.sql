@@ -13,7 +13,7 @@ begin
   foreach t in array array[
     'subscriptions','payment_history','stash_budgets','stash_notification_preferences',
     'stash_push_subscriptions','stash_bank_connections','stash_bank_transactions',
-    'stash_notification_log','stash_verified_savings'
+    'stash_notification_log','stash_verified_savings','stash_activity_log'
   ] loop
     if to_regclass('public.'||t) is not null
        and exists (select 1 from information_schema.columns where table_schema='public' and table_name=t and column_name='user_id') then
