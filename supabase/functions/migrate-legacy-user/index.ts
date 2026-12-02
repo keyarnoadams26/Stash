@@ -58,6 +58,12 @@ Deno.serve(async (req) => {
   }
   if (!legacyId || legacyId === userId) return reply({ success: true, migrated: false })
 
+  const { error: profileError } = await admin.from('profiles').update({ id: userId }).eq('id', String(legacyId))
+  if (profileError) {
+    console.error('Legacy profile migration failed', userId, profileError)
+    return reply({ error: 'Your existing profile could not be transferred. Please contact support before continuing.' }, 500)
+  }
+
   const tables = [
     'subscriptions',
     'payment_history',
