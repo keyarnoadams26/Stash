@@ -10,6 +10,22 @@ begin;
 do $$
 declare t text; c record;
 begin
+  -- Existing RLS policies may depend on UUID ownership columns. Remove them
+  -- before converting those columns to Clerk string subjects.
+  for c in
+    select schemaname, tablename, policyname
+    from pg_policies
+    where schemaname='public'
+      and tablename = any(array[
+        'profiles','subscriptions','payment_history','stash_budgets',
+        'stash_notification_preferences','stash_push_subscriptions',
+        'stash_bank_connections','stash_bank_transactions','stash_notification_log',
+        'stash_verified_savings','stash_activity_log'
+      ])
+  loop
+    execute format('drop policy if exists %I on %I.%I', c.policyname, c.schemaname, c.tablename);
+  end loop;
+
   if to_regclass('public.profiles') is not null then
     -- Policies depending on profiles.id must be removed before changing its type.
     for c in select policyname from pg_policies where schemaname='public' and tablename='profiles' loop
