@@ -47,7 +47,7 @@ begin
   foreach t in array array[
     'subscriptions','payment_history','stash_budgets','stash_notification_preferences',
     'stash_push_subscriptions','stash_bank_connections','stash_bank_transactions',
-    'stash_notification_log','stash_verified_savings','stash_activity_log'
+    'stash_notification_log','stash_verified_savings','stash_activity_log','profiles'
   ] loop
     if to_regclass('public.'||t) is not null then
       for p in select policyname from pg_policies where schemaname='public' and tablename=t loop
