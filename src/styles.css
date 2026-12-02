@@ -1564,3 +1564,7 @@ body:has(.dark-mode){background:#18183a}
 .confirm-actions button{flex:1;min-height:46px;border-radius:14px;font-weight:700;cursor:pointer}
 .confirm-actions .secondary{background:transparent;border:1px solid #d6e0e6;color:inherit}
 .dark-mode .confirm-actions .secondary{border-color:#3a4b57}
+
+/* Onboarding brand logos */
+.brand-logo-tile{position:relative;overflow:hidden;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid #e3e8ef;color:#24235c;font-weight:900;font-size:14px}
+.brand-logo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
