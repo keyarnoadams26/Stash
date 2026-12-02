@@ -16,53 +16,77 @@ Deno.serve(async (req) => {
   const token = authorization.replace(/^Bearer\s+/i, '')
   if (!token || token === authorization) return reply({ error: 'Unauthorized' }, 401)
 
-  const issuer = Deno.env.get('CLERK_ISSUER')
+  const issuer = Deno.env.get('CLERK_ISSUER')?.replace(/\/$/, '')
   const clerkSecret = Deno.env.get('CLERK_SECRET_KEY')
   const url = Deno.env.get('SUPABASE_URL')
   const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
   if (!issuer || !clerkSecret || !url || !service) return reply({ error: 'Account deletion is not configured.' }, 503)
 
-  let userId: string
+  let userId = ''
   try {
-    const jwksUrl = Deno.env.get('CLERK_JWKS_URL') || issuer.replace(/\/$/, '') + '/.well-known/jwks.json'
+    const jwksUrl = Deno.env.get('CLERK_JWKS_URL') || issuer + '/.well-known/jwks.json'
     const jwks = createRemoteJWKSet(new URL(jwksUrl))
-    const verified = await jwtVerify(token, jwks, { issuer: issuer.replace(/\/$/, '') })
-    userId = verified.payload.sub || ''
-    if (!userId.startsWith('user_')) return reply({ error: 'Unauthorized' }, 401)
+    const verified = await jwtVerify(token, jwks, { issuer })
+    userId = typeof verified.payload.sub === 'string' ? verified.payload.sub : ''
+    if (!userId.startsWith('user_') || verified.payload.role !== 'authenticated') {
+      return reply({ error: 'Unauthorized' }, 401)
+    }
   } catch {
     return reply({ error: 'Unauthorized' }, 401)
   }
 
+  const admin = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } })
+
+  // Remove the user's avatar from private storage before removing the identity.
+  const { data: files, error: listError } = await admin.storage.from('profile-pictures').list(userId, { limit: 100 })
+  if (listError) {
+    console.error('Could not list profile images for account deletion', userId, listError)
+    return reply({ error: 'Account data could not be fully removed. Please try again.' }, 500)
+  }
+  if (files?.length) {
+    const paths = files.filter(file => file.name && file.id).map(file => userId + '/' + file.name)
+    if (paths.length) {
+      const { error } = await admin.storage.from('profile-pictures').remove(paths)
+      if (error) {
+        console.error('Could not remove profile images for account deletion', userId, error)
+        return reply({ error: 'Account data could not be fully removed. Please try again.' }, 500)
+      }
+    }
+  }
+
+  // Delete dependent and user-owned rows first. Activity log is last because
+  // database triggers can append an entry while other records are being removed.
+  const tables = [
+    'payment_history',
+    'stash_verified_savings',
+    'stash_bank_transactions',
+    'subscriptions',
+    'stash_bank_connections',
+    'stash_budgets',
+    'stash_notification_preferences',
+    'stash_push_subscriptions',
+    'stash_notification_log',
+    'stash_activity_log',
+  ]
+  for (const table of tables) {
+    const { error } = await admin.from(table).delete().eq('user_id', userId)
+    if (error) {
+      console.error('Account data cleanup failed', table, userId, error)
+      return reply({ error: 'Account data could not be fully removed. Please try again.' }, 500)
+    }
+  }
+
+  // Delete the Clerk identity last so a transient database/storage error never
+  // leaves an active identity with inaccessible orphaned account data.
   const clerkResponse = await fetch('https://api.clerk.com/v1/users/' + encodeURIComponent(userId), {
     method: 'DELETE',
     headers: { Authorization: 'Bearer ' + clerkSecret },
   })
   if (!clerkResponse.ok && clerkResponse.status !== 404) {
     console.error('Clerk account deletion failed', userId, clerkResponse.status)
-    return reply({ error: 'Account deletion failed. Please try again.' }, 502)
+    return reply({ error: 'Your data was removed, but the sign-in account could not be closed. Please contact support.' }, 502)
   }
 
-  const admin = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } })
-  const tables = [
-    'subscriptions',
-    'payment_history',
-    'stash_budgets',
-    'stash_notification_preferences',
-    'stash_push_subscriptions',
-    'stash_bank_connections',
-    'stash_bank_transactions',
-    'stash_notification_log',
-    'stash_verified_savings',
-    'stash_activity_log',
-  ]
-  for (const table of tables) {
-    const { error } = await admin.from(table).delete().eq('user_id', userId)
-    if (error && error.code !== '42P01') {
-      console.error('Account data cleanup failed', table, userId, error)
-      return reply({ error: 'Account was closed, but some stored data needs administrator cleanup.' }, 500)
-    }
-  }
-
-  console.log('Clerk account deleted and user data cleanup requested', userId)
+  console.log('Clerk account and Stash user data deleted', userId)
   return reply({ success: true })
 })
