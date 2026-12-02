@@ -141,9 +141,9 @@ begin
 end $$;
 
 -- Storage folder names are Clerk IDs, not UUIDs.
-drop policy if exists "Users can upload own profile picture" on storage.objects;
-drop policy if exists "Users can update own profile picture" on storage.objects;
-drop policy if exists "Users can delete own profile picture" on storage.objects;
+drop policy if exists "Users can upload their own profile picture" on storage.objects;
+drop policy if exists "Users can update their own profile picture" on storage.objects;
+drop policy if exists "Users can delete their own profile picture" on storage.objects;
 create policy "Clerk users upload own profile picture" on storage.objects
   for insert to authenticated
   with check (bucket_id='profile-pictures' and (storage.foldername(name))[1]=(select auth.jwt()->>'sub'));
