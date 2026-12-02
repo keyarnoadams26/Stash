@@ -60,7 +60,7 @@ end $$;
 drop function if exists public.stash_two_step_ok();
 
 -- Profile rows are keyed by the Clerk subject after the UUID-to-text conversion above.
-do $
+do $$
 begin
   if to_regclass('public.profiles') is not null then
     alter table public.profiles enable row level security;
@@ -69,10 +69,10 @@ begin
       using (id = (select auth.jwt()->>'sub'))
       with check (id = (select auth.jwt()->>'sub'));
   end if;
-end $;
+end $$;
 
 -- All user-owned tables use the Clerk JWT subject (a string such as user_...).
-do $
+do $$
 declare t text;
 begin
   foreach t in array array[
@@ -123,7 +123,7 @@ begin
 end $$;
 
 -- Activity log is private and cannot be written directly by the client.
-do $ begin
+do $$ begin
   if to_regclass('public.stash_activity_log') is not null then
     alter table public.stash_activity_log enable row level security;
     revoke all on public.stash_activity_log from anon, authenticated;
@@ -131,7 +131,7 @@ do $ begin
     create policy "Clerk users view own activity" on public.stash_activity_log
       for select to authenticated using (user_id = (select auth.jwt()->>'sub'));
   end if;
-end $;
+end $$;
 
 create or replace function public.stash_log_activity()
 returns trigger language plpgsql security definer set search_path = ''
@@ -158,12 +158,12 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select u.id
   from auth.users u
   where lower(u.email) = lower(p_email)
   limit 1
-$;
+$$;
 revoke all on function public.stash_legacy_user_id(text) from public, anon, authenticated;
 grant execute on function public.stash_legacy_user_id(text) to service_role;
 
