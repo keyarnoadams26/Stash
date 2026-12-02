@@ -133,6 +133,24 @@ begin
 end $$;
 revoke all on function public.stash_log_activity() from public, anon, authenticated;
 
+-- A service-role-only lookup allows the post-login migration function to
+-- match a verified Clerk email to its legacy Supabase Auth UUID. It exposes no
+-- auth.users data to normal app clients.
+create or replace function public.stash_legacy_user_id(p_email text)
+returns uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select u.id
+  from auth.users u
+  where lower(u.email) = lower(p_email)
+  limit 1
+$;
+revoke all on function public.stash_legacy_user_id(text) from public, anon, authenticated;
+grant execute on function public.stash_legacy_user_id(text) to service_role;
+
 -- Profile storage uses Clerk user IDs as the first folder segment.
 drop policy if exists "Users can upload their own profile picture" on storage.objects;
 drop policy if exists "Users can update their own profile picture" on storage.objects;
