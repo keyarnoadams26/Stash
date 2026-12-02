@@ -99,7 +99,7 @@ begin
         t
       );
       execute format(
-        'create policy "Linked subscription must be own (update)" on public.%I as restrictive for update to authenticated using (true) with check (subscription_id is null or exists (select 1 from public.subscriptions s where s.id = subscription_id and s.user_id = (select auth.jwt()->>''sub'')))',
+        'create policy "Linked subscription must be own (update)" on public.%I as restrictive for update to authenticated using (true) with check (%1$I.subscription_id is null or exists (select 1 from public.subscriptions s where s.id = %1$I.subscription_id and s.user_id = (select auth.jwt()->>''sub'')))',
         t
       );
     end if;
