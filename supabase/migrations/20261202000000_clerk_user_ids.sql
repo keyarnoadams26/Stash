@@ -116,14 +116,14 @@ begin
 end $$;
 
 -- Activity log stores Clerk IDs and is readable only by the matching user.
-if_not_used: begin
+do $ begin
   if to_regclass('public.stash_activity_log') is not null then
     drop policy if exists "Users view own activity" on public.stash_activity_log;
     drop policy if exists "Require two-step login when enabled" on public.stash_activity_log;
     create policy "Clerk users view own activity" on public.stash_activity_log
       for select to authenticated using (user_id = (select auth.jwt()->>'sub'));
   end if;
-end if_not_used;
+end $;
 
 -- Rebuild the audit trigger without joining auth.users (Clerk identities do not live there).
 create or replace function public.stash_log_activity()
