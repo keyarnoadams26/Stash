@@ -20,7 +20,11 @@ Deno.serve(async (req) => {
   const clerkSecret = Deno.env.get('CLERK_SECRET_KEY')
   const url = Deno.env.get('SUPABASE_URL')
   const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
-  if (!issuer || !clerkSecret || !url || !service) return reply({ error: 'Legacy account migration is not configured.' }, 503)
+  const missingConfig = [!issuer && 'CLERK_ISSUER', !clerkSecret && 'CLERK_SECRET_KEY', !url && 'SUPABASE_URL', !service && 'SUPABASE_SERVICE_ROLE_KEY'].filter(Boolean)
+  if (missingConfig.length) {
+    console.error('Legacy migration missing environment variables:', missingConfig.join(', '))
+    return reply({ error: 'Legacy migration configuration is incomplete.', missing: missingConfig }, 503)
+  }
 
   let userId = ''
   try {
