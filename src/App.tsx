@@ -6,6 +6,8 @@ import { isSupabaseConfigured, supabase } from './lib/supabase'
 import PersonalHub from './PersonalHub'
 import { TwoStepChallenge, TwoStepSettings } from './TwoStep'
 import { friendlyError } from './lib/errors'
+import { useAuth, useSignIn, useSignUp, useUser } from '@clerk/react'
+import { setClerkTokenGetter } from './lib/supabase'
 import { matchMerchant } from './merchantCatalog'
 import { localToday, nextPaymentDate } from './lib/dates'
 
@@ -27,7 +29,13 @@ const inferCategory=(name:string)=>{const recognized=matchMerchant(name);if(reco
 
 
 export default function App() {
- const [session,setSession]=useState<Session|null>(null),[loading,setLoading]=useState(true)
+ const { isLoaded, isSignedIn, getToken, signOut } = useAuth()
+ const { user } = useUser()
+ const { signIn } = useSignIn()
+ const { signUp } = useSignUp()
+ const [loading,setLoading]=useState(true)
+ const [verificationCode,setVerificationCode]=useState(''),[verificationStep,setVerificationStep]=useState(false),[resetStage,setResetStage]=useState(0),[resetCode,setResetCode]=useState(''),[mfaRequired,setMfaRequired]=useState(false),[mfaCode,setMfaCode]=useState(''),[mfaMethod,setMfaMethod]=useState<'totp'|'email'>('totp')
+ const session = user && isSignedIn ? ({user:{id:user.id,email:user.primaryEmailAddress?.emailAddress ?? '',user_metadata:{full_name:user.fullName ?? '',avatar_url:user.imageUrl},app_metadata:{stash_plan:(user.publicMetadata as Record<string,unknown>)?.stash_plan}}} as unknown as Session) : null
  const [onboardingStep,setOnboardingStep]=useState(()=>localStorage.getItem('stash-onboarding-v1')==='complete'?5:0)
  const [selectedPlan,setSelectedPlan]=useState<'free'|'plus'|'premium'>(()=>(localStorage.getItem('stash-selected-plan') as 'free'|'plus'|'premium')||'free')
  const [expandedPlan,setExpandedPlan]=useState<'free'|'plus'|'premium'|null>(null)
@@ -56,10 +64,8 @@ export default function App() {
  const plan: 'free'|'plus'|'premium' = session?.user.app_metadata?.stash_plan === 'premium' ? 'premium' : session?.user.app_metadata?.stash_plan === 'plus' ? 'plus' : 'free'
  const hasPaidFeatures = plan === 'plus' || plan === 'premium'
  const isPremium = plan === 'premium'
- useEffect(()=>{const client=supabase;if(!client){setLoading(false);return}let live=true;const splashTimer=window.setTimeout(()=>{if(live)client.auth.getSession().then(({data})=>{if(live){setSession(data.session);setLoading(false)}})},850);const {data}=client.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>{live=false;window.clearTimeout(splashTimer);data.subscription.unsubscribe()}},[])
- useEffect(()=>{if(!supabase||!session){setTwoStep(null);return}let live=true;void supabase.auth.mfa.getAuthenticatorAssuranceLevel().then(({data,error})=>{if(live)setTwoStep(!error&&data?.nextLevel==='aal2'&&data.currentLevel!=='aal2')});return()=>{live=false}},[session])
- const twoStepCleared=Boolean(session&&twoStep===false)
- useEffect(()=>{if(twoStepCleared) void loadItems()},[twoStepCleared,tab])
+ useEffect(()=>{setClerkTokenGetter(async()=>await getToken());if(!isLoaded){setLoading(true);return}const timer=window.setTimeout(()=>setLoading(false),350);return()=>window.clearTimeout(timer)},[isLoaded,getToken])
+ useEffect(()=>{if(session)void loadItems();else setItems([])},[session?.user.id])
  useEffect(()=>{try{localStorage.setItem('stash-reminder-preferences',JSON.stringify(reminders))}catch{}},[reminders])
  useEffect(()=>{if(!reminders[0]||typeof Notification==='undefined'||Notification.permission!=='granted')return;const day=today();const dueAlerts=active.filter(x=>x.payment_date===day).map(x=>({id:x.id,title:'Payment due: '+x.name,body:money(x.price,x.currency)+' due today'}));const trialAlerts=trials.filter(x=>{const d=Math.ceil((new Date((x.trial_end_date||'')+'T12:00:00').getTime()-new Date(day+'T12:00:00').getTime())/86400000);return [1,3,7].includes(d)}).map(x=>({id:x.id,title:'Trial ending: '+x.name,body:'Trial ends '+dateLabel(x.trial_end_date||day)}));[...dueAlerts,...trialAlerts].forEach(a=>{const key='stash-notified-'+a.id+'-'+day;if(localStorage.getItem(key))return;try{new Notification(a.title,{body:a.body});localStorage.setItem(key,'true')}catch{}})},[items,reminders])
 
@@ -93,7 +99,7 @@ export default function App() {
  const pieGradient=pieStops.length?`conic-gradient(${pieStops.join(',')})`:'conic-gradient(#edf0f4 0% 100%)'
  const upcomingMonths=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;return {key,label:d.toLocaleDateString(undefined,{month:'short'}),amount:upcoming.filter(x=>x.payment_date.slice(0,7)===key).reduce((n,x)=>n+monthlyValue(x),0)}})
  const maxUpcoming=Math.max(1,...upcomingMonths.map(x=>x.amount))
- const displayName=session?.user.user_metadata.full_name||session?.user.email?.split('@')[0]||'there'
+ const displayName=user?.fullName||user?.primaryEmailAddress?.emailAddress?.split('@')[0]||'there'
  const nav:{label:Tab;icon:typeof Home}[]=[{label:'Home',icon:Home},{label:'Subs',icon:Layers},{label:'Insights',icon:ChartNoAxesColumnIncreasing},{label:'Profile',icon:UserRound}]
  const rows=(list:Subscription[])=>list.length?<div className="subscription-list">{list.map(s=>{const slug=brandSlug(s.name),domain=brandDomain(s.name);const logoSrc=domain?'https://www.google.com/s2/favicons?domain='+domain+'&sz=128':slug?'https://cdn.simpleicons.org/'+slug:'';return <article className={`subscription-row${s.status==='cancelled'?' cancelled-row':''}`} key={s.id} onClick={()=>openDetail(s)} style={s.status==='cancelled'?{opacity:0.72,background:darkMode?'rgba(148,163,184,.08)':'rgba(148,163,184,.12)',borderColor:darkMode?'rgba(148,163,184,.28)':'rgba(100,116,139,.3)'}:{}}> <div className="service-icon service-logo"><span>{s.name.slice(0,1).toUpperCase()}</span>{logoSrc&&<img src={logoSrc} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e=>{const img=e.currentTarget;const step=Number(img.dataset.fallback||0);if(step===0&&domain){img.dataset.fallback='1';img.src='https://icons.duckduckgo.com/ip3/'+domain+'.ico'}else if(step<=1&&domain){img.dataset.fallback='2';img.src='https://icon.horse/icon/'+domain}else img.style.display='none'}}/>}</div><div className="subscription-info"><b>{s.name}{s.status==='cancelled'&&<span style={{display:'inline-block',marginLeft:8,padding:'3px 8px',borderRadius:999,fontSize:11,fontWeight:800,letterSpacing:'0.04em',color:darkMode?'#e2e8f0':'#475569',background:darkMode?'rgba(148,163,184,.2)':'rgba(100,116,139,.16)'}}>CANCELLED</span>}</b><small>{s.status==='active'?'Next payment: ':'Cancelled · '}{dateLabel(s.payment_date)}</small><span className={`category-chip category-${(s.category||inferCategory(s.name)).toLowerCase().replace(/[^a-z0-9]+/g,'-')}`}>{s.category||inferCategory(s.name)}</span></div><strong>{money(Number(s.price),s.currency)}</strong><button className="row-arrow" aria-label={'View '+s.name} onClick={e=>{e.stopPropagation();openDetail(s)}}><ChevronRight size={18}/></button></article>})}</div>:<div className="empty-state"><div className="empty-icon"><CreditCard/></div><h3>No subscriptions yet</h3><p>Add your first subscription to start tracking recurring payments.</p><p className="empty-add-hint">Tap the + button in the navigation to add one.</p></div>
  if(session&&twoStep)return <TwoStepChallenge onVerified={()=>setTwoStep(false)}/>
