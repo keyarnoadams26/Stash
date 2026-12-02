@@ -35,7 +35,7 @@ export function TwoStepChallenge({ onVerified }: { onVerified: () => void }) {
 }
 
 // The Settings card that turns two-step login on and off.
-export function TwoStepSettings({ disabled }: { disabled: boolean }) {
+export function TwoStepSettings({ disabled = false }: { disabled?: boolean }) {
   const [factorId, setFactorId] = useState<string>()
   const [setup, setSetup] = useState<{ id: string; qr: string; secret: string } | null>(null)
   const [turningOff, setTurningOff] = useState(false)

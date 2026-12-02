@@ -13,7 +13,7 @@ Checked on 1 December 2026 by reading the code. The live Supabase and Vercel set
 | 7 | Trusting input | Database limits on length, currency and links. | Run the new migration. |
 | 8 | File uploads | The app accepts no uploads. | Nothing. |
 | 9 | No two-step login | Authenticator app codes, enforced by database rules and server functions. | Run the new migration; deploy functions. Check TOTP is enabled in Authentication. |
-| 10 | Test account live | Offline demo stays in the browser. | Delete test accounts in Authentication > Users. |
+| 10 | Test account live | Test accounts exist in your Supabase project. | Delete test accounts in Authentication > Users. |
 | 11 | Errors reveal detail | App and functions show plain messages and log detail. | Nothing. |
 | 12 | Copied code | Function imports pinned to an exact version. | Nothing. |
 | 13 | Old pages online | No old app routes. | Delete unused Vercel projects and old preview deployments. |

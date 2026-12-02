@@ -5,21 +5,21 @@ import { localToday } from './lib/dates'
 
 type Sub = { id:string; name:string; price:number; currency:string; payment_date:string; status:'active'|'cancelled'; category?:string; frequency?:string; trial_end?:string|null; trial_end_date?:string|null; is_trial?:boolean }
 const trialEndOf = (s:Sub) => s.trial_end || (s.is_trial ? s.trial_end_date : null) || null
-type Props = { subscriptions:Sub[]; budgets:Record<string,string>; displayCurrency:string; leadDays:number; session:Session|null; isDemo:boolean }
+type Props = { subscriptions:Sub[]; budgets:Record<string,string>; displayCurrency:string; leadDays:number; session:Session|null }
 
 const SHOW_UNFINISHED: boolean = false
 const monthly = (s:Sub) => Number(s.price) * ({weekly:52/12,monthly:1,quarterly:1/3,yearly:1/12}[s.frequency || 'monthly'] || 1)
 const dateText = (d:string) => new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})
 
-export default function PersonalExtras({subscriptions,budgets,displayCurrency,leadDays,session,isDemo}:Props) {
+export default function PersonalExtras({subscriptions,budgets,displayCurrency,leadDays,session}:Props) {
   const [rates,setRates] = useState<Record<string,number>>({ZAR:1})
   const [rateDate,setRateDate] = useState('')
   const [priceOffers,setPriceOffers] = useState<any[]>([])
   const [priceLoadMessage,setPriceLoadMessage] = useState('Loading verified provider offers…')
   useEffect(() => {
-    if(!session || !supabase || isDemo) return
+    if(!session || !supabase) return
     supabase.from('stash_notification_preferences').select('email_enabled,push_enabled').eq('user_id',session.user.id).maybeSingle()
-  },[session,isDemo])
+  },[session])
   useEffect(() => {
     if(!supabase) return
     supabase.from('stash_price_comparisons').select('id,category,provider,plan,price,currency,billing_period,region,source_url,verified_at').eq('active',true).order('verified_at',{ascending:false}).limit(50)
