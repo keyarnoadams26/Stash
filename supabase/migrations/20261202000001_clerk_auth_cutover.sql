@@ -10,10 +10,14 @@ begin;
 do $$
 declare t text; c record;
 begin
+  if to_regclass('public.profiles') is not null then
+    alter table public.profiles drop constraint if exists profiles_id_fkey;
+    alter table public.profiles alter column id type text using id::text;
+  end if;
   foreach t in array array[
     'subscriptions','payment_history','stash_budgets','stash_notification_preferences',
     'stash_push_subscriptions','stash_bank_connections','stash_bank_transactions',
-    'stash_notification_log','stash_verified_savings','stash_activity_log'
+    'stash_notification_log','stash_verified_savings','stash_activity_log','profiles'
   ] loop
     if to_regclass('public.'||t) is not null
        and exists (select 1 from information_schema.columns where table_schema='public' and table_name=t and column_name='user_id') then
@@ -55,8 +59,20 @@ end $$;
 
 drop function if exists public.stash_two_step_ok();
 
+-- Profile rows are keyed by the Clerk subject after the UUID-to-text conversion above.
+do $
+begin
+  if to_regclass('public.profiles') is not null then
+    alter table public.profiles enable row level security;
+    create policy "Clerk users manage own profile" on public.profiles
+      for all to authenticated
+      using (id = (select auth.jwt()->>'sub'))
+      with check (id = (select auth.jwt()->>'sub'));
+  end if;
+end $;
+
 -- All user-owned tables use the Clerk JWT subject (a string such as user_...).
-do $$
+do $
 declare t text;
 begin
   foreach t in array array[
