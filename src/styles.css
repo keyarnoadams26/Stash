@@ -1556,3 +1556,11 @@ body:has(.dark-mode){background:#18183a}
 .paywall-plan-wrap.expanded .plan-expand-icon{transform:rotate(90deg) scale(1.12)}
 .paywall-plan-wrap:not(.expanded) .paywall-plan{transition:padding .22s ease,min-height .22s ease}
 @media(max-height:760px){.paywall-plan-wrap.expanded .paywall-plan{min-height:76px;padding:16px}.paywall-plan-wrap.expanded .plan-features{margin:0 12px 12px;padding:12px}.paywall-plan-wrap.expanded .plan-features ul{gap:8px}}
+
+/* Sign-out confirmation */
+.confirm-modal{max-width:380px}
+.confirm-modal .muted{margin:4px 0 18px}
+.confirm-actions{display:flex;gap:10px}
+.confirm-actions button{flex:1;min-height:46px;border-radius:14px;font-weight:700;cursor:pointer}
+.confirm-actions .secondary{background:transparent;border:1px solid #d6e0e6;color:inherit}
+.dark-mode .confirm-actions .secondary{border-color:#3a4b57}
