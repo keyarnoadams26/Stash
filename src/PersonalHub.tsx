@@ -7,6 +7,7 @@ import { friendlyError } from './lib/errors'
 import { CalendarDays, Download, Plus, Save, Trash2, CheckCircle2, BellRing, Wallet, RefreshCw } from 'lucide-react'
 
 import { localToday, nextPaymentDate } from './lib/dates'
+import { trackStash } from './lib/analytics'
 type Sub = {id:string;user_id:string;name:string;price:number;currency:string;payment_date:string;status:'active'|'cancelled';category?:string;frequency?:string;trial_end?:string|null;trial_end_date?:string|null;is_trial?:boolean;notes?:string|null}
 // The Add modal writes is_trial + trial_end_date; this screen writes trial_end. Read both.
 const trialEndOf=(s:Sub)=>s.trial_end||(s.is_trial?s.trial_end_date:null)||null
