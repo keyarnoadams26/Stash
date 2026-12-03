@@ -78,6 +78,7 @@ export default function App() {
  const [signingOut,setSigningOut]=useState(false)
  const [accountMessage,setAccountMessage]=useState('')
  const plan: 'free'|'plus'|'premium' = session?.user.app_metadata?.stash_plan === 'premium' ? 'premium' : session?.user.app_metadata?.stash_plan === 'plus' ? 'plus' : 'free'
+ useEffect(()=>{if(session?.user.id)trackStash('active_plan_identified',{plan})},[session?.user.id,plan])
  const hasPaidFeatures = plan === 'plus' || plan === 'premium'
  const isPremium = plan === 'premium'
  useEffect(()=>{setClerkTokenGetter(async()=>await getToken());if(!isLoaded){setLoading(true);return}const timer=window.setTimeout(()=>setLoading(false),350);return()=>window.clearTimeout(timer)},[isLoaded,getToken])
