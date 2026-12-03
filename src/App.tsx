@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import posthog from 'posthog-js'
 import type { FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound, Check, CreditCard, CalendarDays, Bell, LogOut, Home, Layers, ChartNoAxesColumnIncreasing, Search, Plus, ChevronRight, Settings, SlidersHorizontal, CircleHelp, X, Sparkles, Crown, ShieldCheck, Wallet } from 'lucide-react'
@@ -33,6 +34,7 @@ const inferCategory=(name:string)=>{const recognized=matchMerchant(name);if(reco
 export default function App() {
  const { isLoaded, isSignedIn, getToken, signOut } = useAuth()
  const { user } = useUser()
+ useEffect(()=>{if(!isLoaded||!import.meta.env.VITE_POSTHOG_KEY)return;if(user?.id){posthog.identify(user.id)}else{posthog.reset()}},[isLoaded,user?.id])
  const createEmailAddress = useReverification((address:string)=>user?.createEmailAddress({email:address}))
  const setPrimaryEmailAddress = useReverification((id:string)=>user?.update({primaryEmailAddressId:id}))
  const updateClerkPassword = useReverification((value:string)=>user?.updatePassword({newPassword:value}))
@@ -48,6 +50,7 @@ export default function App() {
  const [mode,setMode]=useState<Mode>('login'),[name,setName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[show,setShow]=useState(false),[remember,setRemember]=useState(true),[passwordFocused,setPasswordFocused]=useState(false)
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState('')
  const [tab,setTab]=useState<Tab>('Home'),[selectedTrendMonth,setSelectedTrendMonth]=useState<number|null>(null)
+ useEffect(()=>{if(import.meta.env.VITE_POSTHOG_KEY)posthog.capture('stash_screen_viewed',{screen:tab})},[tab])
  const swipeStartX=useRef<number|null>(null),swipeStartY=useRef<number|null>(null),[items,setItems]=useState<Subscription[]>([]),[filter,setFilter]=useState<'All'|'Active'|'Cancelled'>('All'),[query,setQuery]=useState(''),[modal,setModal]=useState(false),[categoryOpen,setCategoryOpen]=useState(false)
  const [darkMode,setDarkMode]=useState(()=>localStorage.getItem('stash-dark-mode')==='true')
  const [subName,setSubName]=useState(''),[price,setPrice]=useState(''),[category,setCategory]=useState('Entertainment'),[frequency,setFrequency]=useState('monthly'),[categoryFilter,setCategoryFilter]=useState('All'),[isTrial,setIsTrial]=useState(false),[trialEndDate,setTrialEndDate]=useState(today()),[currency,setCurrency]=useState(()=>localStorage.getItem('stash-currency')||'ZAR'),[paymentDate,setPaymentDate]=useState(today())
