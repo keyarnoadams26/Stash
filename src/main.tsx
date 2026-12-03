@@ -1,10 +1,23 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { ClerkProvider } from '@clerk/react'
+import posthog from 'posthog-js'
 import App from './App'
 import './styles.css'
 
 const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
+const posthogKey = import.meta.env.VITE_POSTHOG_KEY
+
+if (posthogKey) {
+  posthog.init(posthogKey, {
+    api_host: import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',
+    capture_pageview: true,
+    capture_pageleave: true,
+    autocapture: false,
+    disable_session_recording: true,
+    respect_dnt: true,
+  })
+}
 
 if ('serviceWorker' in navigator) window.addEventListener('load', () => { void navigator.serviceWorker.register('/sw.js').catch(() => undefined) })
 
