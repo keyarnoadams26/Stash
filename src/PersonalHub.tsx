@@ -13,7 +13,6 @@ const trialEndOf=(s:Sub)=>s.trial_end||(s.is_trial?s.trial_end_date:null)||null
 type Payment = {id:string;subscription_id:string;name:string;amount:number;currency:string;paid_at:string}
 type Saving = {id:string;subscription_id?:string|null;provider:string;old_monthly_price:number;new_monthly_price:number;currency:string;evidence_note?:string|null;confirmed_at:string}
 type Props = {session:Session|null;page?:'subs'|'manage';onUpgrade?:()=>void}
-const SHOW_UNFINISHED=false
 const day=localToday
 const fmt=(v:string)=>new Date(v+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})
 const blank={name:'',price:'',currency:'ZAR',payment_date:day(),category:'Other',frequency:'monthly',trial_end:'',notes:''}
