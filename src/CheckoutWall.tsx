@@ -1,4 +1,5 @@
 import { ArrowLeft, Check, CreditCard, LockKeyhole, ShieldCheck, X } from 'lucide-react'
+import { trackStash } from './lib/analytics'
 
 type CheckoutWallProps = {
   plan: 'plus' | 'premium'
@@ -14,9 +15,9 @@ export default function CheckoutWall({ plan, signedIn, email, onClose, onContinu
   return <div className="checkout-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) onClose() }}>
     <section className="checkout-wall" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
       <header className="checkout-header">
-        <button type="button" className="checkout-back" onClick={onClose} aria-label="Back"><ArrowLeft size={19}/></button>
+        <button type="button" className="checkout-back" onClick={()=>{trackStash('checkout_closed',{plan});onClose()}} aria-label="Back"><ArrowLeft size={19}/></button>
         <div><span className="checkout-kicker">STASH SECURE CHECKOUT</span><h2 id="checkout-title">Complete your plan</h2></div>
-        <button type="button" className="checkout-close" onClick={onClose} aria-label="Close"><X size={20}/></button>
+        <button type="button" className="checkout-close" onClick={()=>{trackStash('checkout_closed',{plan});onClose()}} aria-label="Close"><X size={20}/></button>
       </header>
       <div className="checkout-summary">
         <div className="checkout-plan-icon"><CreditCard size={23}/></div>
@@ -34,7 +35,7 @@ export default function CheckoutWall({ plan, signedIn, email, onClose, onContinu
       </div>
       <div className="checkout-provider-note"><ShieldCheck size={18}/><p><b>Your card details stay protected.</b><br/>Card fields will be supplied by the payment provider when the gateway is connected. STASH does not collect or store card numbers or security codes.</p></div>
       {email&&<div className="checkout-account-email">Account email <b>{email}</b></div>}
-      <button type="button" className="checkout-continue" disabled={signedIn} onClick={onContinue}>{signedIn?'Secure payment integration coming next':'Continue to create account'}</button>
+      <button type="button" className="checkout-continue" disabled={signedIn} onClick={()=>{trackStash('checkout_continue_clicked',{plan,signed_in:signedIn});onContinue()}}>{signedIn?'Secure payment integration coming next':'Continue to create account'}</button>
       <p className="checkout-footnote">{signedIn?'This is the checkout preview. No payment is taken and your plan will not change yet.':'You will review your plan again before any payment is processed.'}</p>
     </section>
   </div>
