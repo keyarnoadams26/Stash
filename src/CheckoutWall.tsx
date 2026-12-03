@@ -1,4 +1,3 @@
-import React from 'react'
 import { ArrowLeft, Check, CreditCard, LockKeyhole, ShieldCheck, X } from 'lucide-react'
 
 type CheckoutWallProps = {
