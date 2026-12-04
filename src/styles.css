@@ -1565,3 +1565,29 @@ body:has(.dark-mode){background:#18183a}
 .apple-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;background:#000;color:#fff;border:1.7px solid #000;font-weight:700;font-family:inherit;cursor:pointer}
 .apple-button:disabled{opacity:.6;cursor:default}
 .apple-logo{flex:none}
+
+
+/* Bank connection workspace */
+.bank-connection-card{display:grid;gap:12px}
+.bank-connection-card>p{margin:0}
+.bank-security-note,.bank-plan-lock{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #dce8ed;border-radius:12px;background:#f4f8fa;color:#31516a;font-size:11px;line-height:1.5}
+.bank-security-note svg,.bank-plan-lock svg{flex:none;color:#08739b}
+.bank-plan-lock span{display:grid;gap:3px}.bank-plan-lock small{color:#718090}
+.bank-sandbox-banner{display:grid;gap:4px;padding:12px;border:1px solid #eadfc9;border-radius:12px;background:#fffaf1;color:#795b25;font-size:11px;line-height:1.5}
+.bank-sandbox-banner b{font-size:12px}
+.bank-connect-button{min-height:45px;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;padding:10px 15px;background:#00638E;color:#fff;font-size:12px;font-weight:800}
+.bank-connect-button:disabled{opacity:.6;cursor:wait}
+.bank-spin{animation:bankSpin 1s linear infinite}
+@keyframes bankSpin{to{transform:rotate(360deg)}}
+.bank-account-list,.bank-candidates{display:grid;gap:8px;margin-top:4px}
+.bank-account-list> b,.bank-candidates> b{font-size:12px;color:#26384b}
+.bank-account-row,.bank-candidate{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #edf0f3}
+.bank-account-row>span,.bank-candidate>span:first-child{display:grid;gap:4px;min-width:0}
+.bank-account-row strong,.bank-candidate strong{font-size:12px;color:#26384b}
+.bank-account-row small,.bank-candidate small{font-size:10px;color:#7b8795;line-height:1.4}
+.bank-account-row button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e3e8ed;border-radius:9px;background:#fff;color:#9b4141}
+.bank-candidates>p,.bank-count{font-size:10px;line-height:1.5;color:#7b8795;margin:0}
+.bank-candidate-action{display:flex;align-items:center;gap:9px;flex:none}
+.bank-candidate-action button{display:flex;align-items:center;gap:5px;padding:8px 10px;border:0;border-radius:9px;background:#edf5f8;color:#00638E;font-size:10px;font-weight:800}
+.bank-candidate-action button:disabled{opacity:.5}
+@media(max-width:520px){.bank-candidate{align-items:flex-start;flex-direction:column}.bank-candidate-action{width:100%;justify-content:space-between}.bank-account-row small{max-width:230px}}
