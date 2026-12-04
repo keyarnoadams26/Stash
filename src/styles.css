@@ -1696,3 +1696,15 @@ body:has(.dark-mode){background:#000!important;color:#F5F5F2}
 #root .app-shell.dark-mode .settings-group:not(.settings-danger) .settings-group-heading{color:#C8CBEA}
 #root .auth-shell.dark-mode .field svg{color:#A1A1A6!important;position:relative;z-index:1}
 #root :is(.app-shell,.auth-shell).dark-mode input[type=checkbox]{accent-color:#FF8A65}
+
+/* ===== Dark mode: frosted glass ===== */
+#root .app-shell.dark-mode,#root .auth-shell.dark-mode{background:radial-gradient(90% 45% at 0% 0%,#D9482B66,transparent 70%),radial-gradient(90% 50% at 100% 28%,#4A498599,transparent 70%),radial-gradient(80% 40% at 10% 80%,#24235Ccc,transparent 70%),#05050A!important;background-attachment:fixed!important}
+body:has(.dark-mode){background:#05050A!important}
+#root .app-shell.dark-mode :is(.main-content,.mobile-header),#root .auth-shell.dark-mode .auth-card{background:transparent!important}
+#root .app-shell.dark-mode :is(.chart-card,.home-category-card,.analytics-stat,.hub-card,.subscription-row,.empty-state,.profile-menu-group,.settings-card,.settings-links,.plan-card,.dashboard-kpi,.category-filter,.tip-card,.subs-shortcuts button:nth-child(n),.mobile-header .icon-button),#root .auth-shell.dark-mode :is(.field,.google-button){background:linear-gradient(145deg,#ffffff17,#ffffff08)!important;border:1px solid #ffffff1f!important;box-shadow:inset 0 1px 0 #ffffff1a!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+#root .app-shell.dark-mode :is(.dashboard-kpi:first-child,.spending-card,.profile-hero,.hub-intro){background:linear-gradient(145deg,#4A4985b3,#24235C80)!important;border:1px solid #ffffff26!important;box-shadow:inset 0 1px 0 #ffffff2b!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#root .app-shell.dark-mode .bottom-nav{background:#14141ca6!important;border:1px solid #ffffff26!important;box-shadow:inset 0 1px 0 #ffffff26,0 10px 30px #0008!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+#root .app-shell.dark-mode :is(.modal,.detail-sheet){background:#171720d9!important;border:1px solid #ffffff26!important;-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px)}
+#root .app-shell.dark-mode :is(input:not([type=checkbox]),select,textarea,.search-field,.price-field,.category-picker-trigger){background:#ffffff0f!important;border-color:#ffffff38!important}
+#root .app-shell.dark-mode .search-field input{background:transparent!important}
+#root .app-shell.dark-mode select option{background:#171720;color:#F5F5F2}
