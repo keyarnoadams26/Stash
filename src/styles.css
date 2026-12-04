@@ -1593,3 +1593,106 @@ body:has(.dark-mode){background:#18183a}
 @media(max-width:520px){.bank-candidate{align-items:flex-start;flex-direction:column}.bank-candidate-action{width:100%;justify-content:space-between}.bank-account-row small{max-width:230px}}
 
 @media(max-width:700px){.notification-page{margin:8px auto 22px;gap:13px}.notification-heading{justify-content:flex-start;gap:12px}.notification-heading .bell-circle{width:54px;height:54px}.notification-heading h2{font-size:20px}.notification-settings,.notification-feed{padding:17px 16px}.toggle-row{gap:12px;padding:15px 0}.toggle-row>span>small{max-width:245px}}
+
+/* ===== Dark mode: black base with Stash brand colours. Keep this block last. ===== */
+body:has(.dark-mode){background:#000!important;color:#F5F5F2}
+#root .dark-mode{color-scheme:dark}
+#root .app-shell.dark-mode,#root .app-shell.dark-mode .main-content,#root .app-shell.dark-mode .mobile-header{background:#000!important;color:#F5F5F2!important}
+#root .app-shell.dark-mode .sidebar{background:#121212!important;border-color:#262628!important}
+#root .app-shell.dark-mode .mobile-header .icon-button{background:#121212!important;color:#F5F5F2!important;border-color:#262628!important}
+
+/* Cards and panels */
+#root .app-shell.dark-mode :is(.chart-card,.home-category-card,.analytics-stat,.hub-card,.most-spent-feature,.savings-empty,.locked-panel,.tip-card,.category-filter,.subscription-row,.empty-state,.profile-menu-group,.settings-card,.settings-links,.currency-summary,.plan-card,.dashboard-kpi,.detail-sheet,.modal){background:#121212!important;border-color:#262628!important;color:#F5F5F2!important;box-shadow:none!important}
+#root .app-shell.dark-mode :is(.profile-page,.notification-page,.toolbar){background:transparent!important;border:0!important;box-shadow:none!important}
+#root .app-shell.dark-mode :is(.most-spent-feature,.toggle-row,.notification-item,.tip-card){background:#1C1C1E!important;border-color:#262628!important}
+#root .app-shell.dark-mode :is(.chart-card,.hub-card,.settings-card,.plan-card,.notification-page,.modal,.detail-sheet,.empty-state,.subscription-row) :is(h2,h3,b,strong,label,li){color:#F5F5F2!important}
+#root .app-shell.dark-mode :is(.chart-card,.hub-card,.settings-card,.plan-card,.notification-page,.modal,.empty-state,.subscription-row,.profile-menu-group,.page-header,.settings-group,.plans-page) :is(p,small),#root .app-shell.dark-mode .muted{color:#A1A1A6!important}
+#root .app-shell.dark-mode :is(.settings-links .setting-row,.profile-menu-row,.pie-legend-row){background:transparent!important;border-color:#262628!important}
+
+/* Indigo hero cards */
+#root .app-shell.dark-mode :is(.dashboard-kpi:first-child,.spending-card,.profile-hero,.hub-intro){background:#24235C!important;border-color:#24235C!important;color:#fff!important}
+#root .app-shell.dark-mode :is(.dashboard-kpi:first-child,.spending-card,.profile-hero,.hub-intro) :is(h2,b,strong,small,span:not(.plan-badge),p){color:#fff!important}
+#root .app-shell.dark-mode :is(.dashboard-kpi:first-child,.spending-card)::after{display:none!important}
+#root .app-shell.dark-mode .dashboard-kpi:first-child em{background:#E5E2F7!important;color:#24235C!important}
+#root .app-shell.dark-mode :is(.profile-avatar,.profile-avatar-button){background:#4A4985!important;color:#fff!important}
+#root .app-shell.dark-mode .profile-photo-action,#root .app-shell.dark-mode .profile-photo-remove{color:#FFA98F!important;background:transparent!important}
+
+/* Coral next payment */
+#root .app-shell.dark-mode .home-next-payment{background:#FF8A65!important;border-color:#FF8A65!important}
+#root .app-shell.dark-mode .home-next-payment :is(small,b,span,strong){color:#24235C!important}
+
+#root .app-shell.dark-mode .overdue-card{background:#1A0E0C;border-color:#D9482B;color:#F5F5F2}
+#root .app-shell.dark-mode .overdue-card :is(h2,.overdue-info small){color:#FFA98F}
+
+/* Buttons */
+#root .app-shell.dark-mode :is(.primary,.personal-hub button[type=submit],.plan-action,.settings-action,.overdue-pay){background:#FF8A65!important;border-color:#FF8A65!important;color:#24235C!important}
+#root .app-shell.dark-mode :is(.primary,.plan-action) :is(svg,span){color:#24235C!important}
+#root .app-shell.dark-mode .nav-add-sub{background:#FF8A65!important;color:#24235C!important}
+#root .app-shell.dark-mode :is(.section-heading button,.hub-export,.manage-back,.hub-actions button,.detail-actions button,.confirm-actions .secondary,.danger-button){background:#1C1C1E!important;border:1px solid #3A3A3E!important;color:#F5F5F2!important}
+#root .app-shell.dark-mode .section-heading button :is(svg,span){color:#F5F5F2!important}
+#root .app-shell.dark-mode :is(.danger-button,.detail-actions .detail-cancel,.profile-signout){background:transparent!important;border:1px solid #7A3438!important;color:#FF8A8A!important}
+#root .app-shell.dark-mode .row-arrow{background:#1C1C1E!important;color:#F5F5F2!important}
+
+/* Filters, shortcuts, chips */
+#root .app-shell.dark-mode .filter-pills button{background:#121212!important;color:#C7C7CC!important;border:0!important;outline:0!important;box-shadow:none!important}
+#root .app-shell.dark-mode :is(.filter-pills button.chosen,.quick-add button.chosen,.trend-line-months button.selected){background:#E5E2F7!important;border-color:#E5E2F7!important;color:#24235C!important}
+#root .app-shell.dark-mode :is(.quick-add button:not(.chosen),.trend-line-months button:not(.selected)){background:#1C1C1E!important;border-color:#262628!important;color:#F5F5F2!important}
+#root .app-shell.dark-mode .subs-shortcuts button:nth-child(n){background:#1C1C1E!important;border-color:#262628!important;color:#FF8A65!important}
+#root .app-shell.dark-mode .subs-shortcuts button:nth-child(2){color:#C8CBEA!important}
+#root .app-shell.dark-mode .subs-shortcuts button:nth-child(3){color:#FFC0AD!important}
+#root .app-shell.dark-mode .subs-shortcuts button:nth-child(4){color:#9D9BE0!important}
+#root .app-shell.dark-mode .subs-shortcuts button>svg{background:#262628!important;color:inherit!important}
+#root .app-shell.dark-mode .subs-shortcuts button :is(b,small,span){color:inherit!important}
+#root .app-shell.dark-mode :is(.service-icon,.profile-menu-icon,.kpi-icon,.empty-icon,.bell-circle,.plus-circle,.notification-item-icon){background:#24235C!important;border-color:#4A4985!important;color:#E5E2F7!important}
+#root .app-shell.dark-mode .service-logo:has(img:not([style*="none"])){background:#fff!important}
+#root .app-shell.dark-mode :is(.subscription-info .category-chip,.current-plan){background:#262628!important;color:#C7C7CC!important}
+
+/* Fields */
+#root .app-shell.dark-mode :is(input:not([type=checkbox]),select,textarea),#root .app-shell.dark-mode :is(.search-field,.price-field,.category-picker-trigger){background:#000!important;border-color:#6B6B70!important;color:#F5F5F2!important}
+#root .app-shell.dark-mode .search-field input{background:transparent!important;border:0!important}
+#root .app-shell.dark-mode :is(.date-field,.category-picker-options,.password-requirements){background:#121212!important;border-color:#262628!important}
+#root .app-shell.dark-mode .category-picker-options button{background:#1C1C1E!important;border-color:#262628!important;color:#F5F5F2!important}
+#root .app-shell.dark-mode .category-picker-options button.selected{background:#24235C!important;border-color:#9D9BE0!important}
+#root .app-shell.dark-mode .category-option-icon{background:#262628!important}
+#root .app-shell.dark-mode :is(.theme-toggle,.toggle){background:#3A3A3E!important}
+#root .app-shell.dark-mode :is(.theme-toggle.on,.toggle.on){background:#FF8A65!important}
+
+/* Calendar and charts */
+#root .app-shell.dark-mode .calendar-day{background:#1C1C1E!important;border-color:#262628!important;color:#F5F5F2!important}
+#root .app-shell.dark-mode .calendar-day:has(small){background:#24235C!important;border-color:#4A4985!important}
+#root .app-shell.dark-mode :is(.bar-track,.home-category-track,.most-spent-track){background:#262628!important;border-color:#262628!important}
+#root .app-shell.dark-mode .pie-hole{background:#121212!important}
+#root .app-shell.dark-mode .trend-svg>path:first-of-type{stroke:#FF8A65}
+#root .app-shell.dark-mode .trend-svg circle{fill:#FF8A65;stroke:#121212}
+
+/* Plans */
+#root .app-shell.dark-mode .plan-card.plan-current{border-color:#FF8A65!important}
+#root .app-shell.dark-mode .plan-card :is(.plan-price,svg){color:#F5F5F2!important}
+#root .app-shell.dark-mode .plan-card .plan-action :is(svg){color:#24235C!important}
+#root .app-shell.dark-mode :is(.plan-ad-note){background:#1C1C1E!important;color:#C7C7CC!important}
+#root .app-shell.dark-mode .plan-ribbon{background:#24235C!important;color:#fff!important}
+
+/* Navigation */
+#root .app-shell.dark-mode .bottom-nav{background:#121212!important;border-color:#262628!important}
+#root .app-shell.dark-mode .bottom-nav button:not(.nav-add-sub):not(.active){background:transparent!important;color:#A1A1A6!important}
+#root .app-shell.dark-mode :is(.bottom-nav button.active,.sidebar .nav-item.selected){background:#24235C!important;color:#fff!important}
+
+/* Sign in */
+#root .auth-shell.dark-mode,#root .auth-shell.dark-mode .auth-card{background:#000!important;color:#F5F5F2!important;border:0!important;box-shadow:none!important}
+#root .auth-shell.dark-mode :is(h1,label,.requirement){color:#F5F5F2!important}
+#root .auth-shell.dark-mode :is(p,.or-divider){color:#A1A1A6!important}
+#root .auth-shell.dark-mode .stash-logo-word{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#root .auth-shell.dark-mode .field{background:#121212!important;border-color:#6B6B70!important;color:#A1A1A6!important}
+#root .auth-shell.dark-mode .field input{background:transparent!important;color:#F5F5F2!important}
+#root .auth-shell.dark-mode .primary{background:#FF8A65!important;color:#24235C!important}
+#root .auth-shell.dark-mode :is(.text-button,a,.visibility){color:#FF8A65!important;background:transparent!important}
+#root .auth-shell.dark-mode .google-button{background:transparent!important;border-color:#6B6B70!important;color:#F5F5F2!important}
+#root .auth-shell.dark-mode .apple-button{background:#fff!important;color:#000!important}
+#root .auth-shell.dark-mode .password-requirements{background:#121212!important;border-color:#262628!important}
+#root .app-shell.dark-mode .calendar-head button{background:#1C1C1E!important;border:1px solid #3A3A3E!important;color:#F5F5F2!important}
+#root .app-shell.dark-mode .modal .icon-button{color:#F5F5F2!important}
+#root .app-shell.dark-mode .plan-grid .plan-card.plan-current{outline-color:#FF8A65!important}
+#root .app-shell.dark-mode .plan-grid .plan-card.plan-current:after{background:#E5E2F7!important;color:#24235C}
+#root .app-shell.dark-mode .settings-group:not(.settings-danger) .settings-group-heading{color:#C8CBEA}
+#root .auth-shell.dark-mode .field svg{color:#A1A1A6!important;position:relative;z-index:1}
+#root :is(.app-shell,.auth-shell).dark-mode input[type=checkbox]{accent-color:#FF8A65}
