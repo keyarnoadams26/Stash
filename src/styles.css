@@ -1656,3 +1656,67 @@ body:has(#root .app-shell.dark-mode) #root{background:#000!important;color:#f5f5
  #root .app-shell.dark-mode .bottom-nav{background:rgba(23,23,23,.97)!important;border-color:#303030!important}
  #root .app-shell.dark-mode .main-content{background:#000!important}
 }
+
+
+/* Final dark theme pass: match the supplied black / violet / coral design */
+#root .app-shell.dark-mode,
+#root .app-shell.dark-mode .main-content{background:#000!important}
+#root .app-shell.dark-mode .mobile-header{background:#000!important}
+#root .app-shell.dark-mode .home-dashboard,
+#root .app-shell.dark-mode .insights-dashboard,
+#root .app-shell.dark-mode .subs-page,
+#root .app-shell.dark-mode .profile-clean{background:transparent!important}
+#root .app-shell.dark-mode .home-dashboard>section,
+#root .app-shell.dark-mode .insights-dashboard>.chart-card,
+#root .app-shell.dark-mode .insights-dashboard .analytics-stat,
+#root .app-shell.dark-mode .insights-dashboard .chart-card,
+#root .app-shell.dark-mode .home-category-card,
+#root .app-shell.dark-mode .currency-summary,
+#root .app-shell.dark-mode .most-spent-card,
+#root .app-shell.dark-mode .profile-hero,
+#root .app-shell.dark-mode .profile-menu-group{background:#171717!important;border:1px solid #292929!important;border-radius:20px!important;color:#f5f5f7!important}
+#root .app-shell.dark-mode .home-next-payment{background:#ff8968!important;border:0!important;color:#24235c!important}
+#root .app-shell.dark-mode .home-next-payment :is(small,b,span,strong){color:#24235c!important}
+#root .app-shell.dark-mode .spending-card{background:#26235f!important;border-radius:20px!important;color:white!important}
+#root .app-shell.dark-mode .spending-card :is(small,strong,span){color:#fff!important}
+#root .app-shell.dark-mode .subscription-list .subscription-row{background:#111!important;border:1px solid #292929!important;border-radius:17px!important}
+#root .app-shell.dark-mode .subscription-row.cancelled-row{background:#0c0c0c!important;border:1px dashed #454545!important}
+#root .app-shell.dark-mode .profile-hero{background:#26235f!important;border:0!important}
+#root .app-shell.dark-mode .profile-hero :is(b,strong,small,span){color:#fff!important}
+#root .app-shell.dark-mode .profile-menu-row{background:transparent!important;border-bottom:1px solid #303030!important;color:#f5f5f7!important}
+#root .app-shell.dark-mode .profile-menu-icon{background:#292850!important;color:#eeeaff!important}
+#root .app-shell.dark-mode .profile-menu-label{color:#aaa!important}
+#root .app-shell.dark-mode .filter-pills button{background:#171717!important;border:1px solid #292929!important;color:#bbb!important}
+#root .app-shell.dark-mode .filter-pills button.chosen{background:#e7e2ff!important;color:#24235c!important;border-color:#e7e2ff!important}
+#root .app-shell.dark-mode .subs-shortcuts button{background:#171717!important;border:1px solid #292929!important;color:#f5f5f7!important;box-shadow:none!important}
+#root .app-shell.dark-mode .subs-shortcuts button:nth-child(1){background:#292850!important;border-color:#403d71!important}
+#root .app-shell.dark-mode .subs-shortcuts button:nth-child(2){background:#382522!important;border-color:#5a3731!important}
+#root .app-shell.dark-mode .subs-shortcuts button:nth-child(3){background:#20342f!important;border-color:#34554a!important}
+#root .app-shell.dark-mode .subs-shortcuts button:nth-child(4){background:#39365f!important;border-color:#504b82!important}
+#root .app-shell.dark-mode .chart-card :is(p,small,.muted),
+#root .app-shell.dark-mode .home-category-card :is(p,small){color:#aaa!important}
+#root .app-shell.dark-mode .bar-track,
+#root .app-shell.dark-mode .home-category-track,
+#root .app-shell.dark-mode .most-spent-track{background:#303030!important}
+#root .app-shell.dark-mode .trend-line-months{color:#aaa!important}
+#root .app-shell.dark-mode .tip-card{background:#1b1b1b!important;border:1px solid #292929!important;color:#ddd!important}
+#root .app-shell.dark-mode .bottom-nav{background:#171717!important;border:1px solid #303030!important}
+#root .app-shell.dark-mode .bottom-nav button.active{background:#29235f!important;color:#fff!important}
+#root .app-shell.dark-mode .bottom-nav .nav-add-sub{background:#ff8968!important;color:#24235c!important}
+#root .app-shell.dark-mode .modal{background:#111!important;border:1px solid #303030!important;color:#fff!important}
+#root .app-shell.dark-mode .modal input,
+#root .app-shell.dark-mode .modal select,
+#root .app-shell.dark-mode .modal textarea{background:#080808!important;border:1px solid #555!important;color:#fff!important}
+#root .app-shell.dark-mode .modal .primary{background:#ff8968!important;color:#24235c!important}
+#root .app-shell.dark-mode .modal .quick-add button{background:#1c1c1c!important;color:#eee!important;border:1px solid #333!important}
+#root .app-shell.dark-mode .modal .quick-add button.selected{background:#e7e2ff!important;color:#24235c!important}
+#root .app-shell.dark-mode .modal .icon-button{background:#1d1d1d!important;color:#fff!important}
+#root .app-shell.dark-mode .section-heading button{color:#ff9a7d!important}
+#root .app-shell.dark-mode .plan-badge{background:#e7e2ff!important;color:#24235c!important}
+#root .app-shell.dark-mode .profile-menu-row:last-child{border-bottom:0!important}
+@media(max-width:700px){
+ #root .app-shell.dark-mode .main-content{background:#000!important}
+ #root .app-shell.dark-mode .bottom-nav{background:#171717!important}
+ #root .app-shell.dark-mode .home-dashboard>section,
+ #root .app-shell.dark-mode .insights-dashboard>.chart-card{border-radius:18px!important}
+}
