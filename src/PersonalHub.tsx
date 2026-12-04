@@ -12,7 +12,8 @@ type Sub = {id:string;user_id:string;name:string;price:number;currency:string;pa
 // The Add modal writes is_trial + trial_end_date; this screen writes trial_end. Read both.
 const trialEndOf=(s:Sub)=>s.trial_end||(s.is_trial?s.trial_end_date:null)||null
 type Payment = {id:string;subscription_id:string;name:string;amount:number;currency:string;paid_at:string}
-type Saving = {id:string;subscription_id?:string|null;provider:string;old_monthly_price:number;new_monthly_price:number;currency:string;evidence_note?:string|null;confirmed_at:string}\ntype PriceChange = {id:string;subscription_id:string|null;provider_name:string;old_price:number;new_price:number;currency:string;change_amount:number;change_percent:number;source:string;detected_at:string}
+type Saving = {id:string;subscription_id?:string|null;provider:string;old_monthly_price:number;new_monthly_price:number;currency:string;evidence_note?:string|null;confirmed_at:string} 
+type PriceChange = {id:string;subscription_id:string|null;provider_name:string;old_price:number;new_price:number;currency:string;change_amount:number;change_percent:number;source:string;detected_at:string}
 type Props = {session:Session|null;page?:'subs'|'manage'}
 const day=localToday
 const fmt=(v:string)=>new Date(v+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})
