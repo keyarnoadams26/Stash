@@ -1599,3 +1599,14 @@ body:has(.dark-mode){background:#18183a}
 .checkout-continue:disabled{background:#aeb5c7;color:#fff;cursor:not-allowed}
 .checkout-footnote{text-align:center;font-size:10px;line-height:1.5;color:var(--muted,#778196);margin:10px 8px 0}
 @media(max-width:520px){.checkout-backdrop{align-items:flex-end;padding:0}.checkout-wall{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;padding:21px 19px calc(22px + env(safe-area-inset-bottom));}}
+
+
+/* Notification screen: keep every section centered and inside the mobile content width. */
+.notification-page{width:100%;max-width:620px;box-sizing:border-box;margin:18px auto 30px;display:flex;flex-direction:column;align-items:stretch;text-align:center;min-width:0}
+.notification-page>.bell-circle{align-self:center;margin:0 auto 16px;flex:0 0 auto}
+.notification-page>.chart-card{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0 0 16px;text-align:center}
+.notification-page>.chart-card .primary{display:flex;width:min(100%,360px);margin:18px auto 0;justify-content:center}
+.notification-page>h2,.notification-page>p{width:100%;max-width:100%;box-sizing:border-box;text-align:center;align-self:center;margin-left:auto;margin-right:auto}
+.notification-page>.trial-alerts{width:100%;box-sizing:border-box}
+.notification-page>.toggle-row{width:100%;max-width:100%;box-sizing:border-box;text-align:left}
+@media(max-width:700px){.notification-page{width:100%;max-width:100%;padding:17px!important;margin:12px auto 24px}.notification-page>.chart-card{padding:18px!important}.notification-page>.chart-card .primary{width:min(100%,360px)}}
