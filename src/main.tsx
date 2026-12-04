@@ -13,6 +13,7 @@ if (import.meta.env.VITE_POSTHOG_KEY) {
     autocapture: false,
     disable_session_recording: true,
     respect_dnt: true,
+    capture_performance: { web_vitals: true },
   })
 }
 
