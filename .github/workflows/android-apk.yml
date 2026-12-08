@@ -114,7 +114,7 @@ jobs:
         run: ./gradlew assembleDebug
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Stash-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
